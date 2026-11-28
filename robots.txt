@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://apps.danielberanek.cz/sitemap.xml
+Sitemap: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/sitemap.xml
+
 Agentmap: https://apps.danielberanek.cz/.well-known/ard.json

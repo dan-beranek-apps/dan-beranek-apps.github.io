@@ -5,6 +5,11 @@ on:
     paths:
       - "discovery/**"
       - "scripts/generate_agent_discovery.py"
+      - "scripts/generate_site_discovery.py"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "llms-full.txt"
       - ".well-known/**"
       - ".github/workflows/agent-discovery.yml"
       - "index.html"
@@ -37,6 +42,8 @@ jobs:
           python-version: "3.x"
       - name: Validate generated manifests
         run: python scripts/generate_agent_discovery.py --check
+      - name: Validate sitemap and LLM discovery files
+        run: python scripts/generate_site_discovery.py --check
       - name: Verify and validate Entity Registry JSON-LD projection
         run: python scripts/generate_entity_identity.py --check
       - name: Validate homepage structured data
