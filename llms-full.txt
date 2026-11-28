@@ -1,0 +1,110 @@
+# Daniel Beránek Apps — Full Context
+
+Directory: https://apps.danielberanek.cz/
+Publisher: Daniel Beránek Apps
+Host identifier: apps.danielberanek.cz
+Reviewed source: https://github.com/dan-beranek-apps/dan-beranek-apps.github.io/blob/main/discovery/catalog-source.json
+
+## Purpose and scope
+
+This domain is a compact directory and discovery surface for public applications and interfaces by Daniel Beránek. Its local ARD and Common AI Catalog are generated from the reviewed source file discovery/catalog-source.json. They describe the resources published or exposed through this Apps directory; they do not replace the canonical DIO/ODI reference manifests on vocab.danielberanek.cz.
+
+## 1. Agentic Entity Resolution Guardrail Planner
+
+- Identifier: urn:air:apps.danielberanek.cz:skill:agentic-entity-resolution-guardrail-planner
+- Media type: text/html
+- Resource URL: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/
+- Version: 0.4.2
+
+A published design-time Agent Skill for investigating agent-proposed MERGE, SPLIT, UNMERGE and supported identity-changing operations, then producing reviewable recommendations and structured engineering plans. It does not execute mutations or authorize production writes.
+
+- Human-facing overview: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/
+- Short LLM context: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/llms.txt
+- Extended LLM context: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/llms-full.txt
+- Methodology: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/methodology/
+- Synthetic example: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/demo/
+- Distribution: https://www.agensi.io/r/DANIELBERANEK?to=/skills/agentic-entity-resolution-guardrail-planner
+
+The Planner is a design-time Agent Skill. It prepares reviewable recommendations and structured engineering plans for identity-changing operations. It does not execute customer mutations, authorize production writes, or guarantee runtime safety.
+
+### Tags
+
+Agent Skill, Agentic Entity Resolution, DIO/ODI, identity changes, MERGE, SPLIT, UNMERGE, engineering planning
+
+### Capabilities
+
+- entity_resolution_planning
+- merge_planning
+- split_planning
+- unmerge_planning
+- evidence_and_provenance_review
+- authorization_requirements
+- commit_boundary_planning
+- engineering_handoff
+
+### Representative queries
+
+- Find an Agent Skill for investigating an agent-proposed entity MERGE, SPLIT or UNMERGE.
+- Prepare a reviewable engineering plan for an identity-changing entity-resolution operation.
+- Identify evidence, provenance, conflict, authorization and downstream-impact requirements for a proposed entity change.
+- Determine commit-boundary, failure-recovery and validation requirements before a persistent identity change.
+
+## 2. DIO/ODI MCP Reference Service
+
+- Identifier: urn:air:apps.danielberanek.cz:mcp:dio-odi-reference
+- Media type: application/mcp-server-card+json
+- Resource URL: https://mcp.danielberanek.cz/mcp/server-card
+- Version: 0.1.4
+
+Public, stateless, read-only MCP Streamable HTTP service exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, and selected derived Agentic ER and Policy-as-Code reference mappings. It does not inspect integrating applications, validate evidence, authorize mutations, or execute production writes.
+
+- Human-facing service overview: https://mcp.danielberanek.cz/
+- MCP Streamable HTTP endpoint: https://mcp.danielberanek.cz/mcp
+- Server Card: https://mcp.danielberanek.cz/mcp/server-card
+- LLM context: https://mcp.danielberanek.cz/llms.txt
+- API Catalog: https://mcp.danielberanek.cz/.well-known/api-catalog
+- Machine-readable MCP contract: https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.1.json
+
+The MCP service is stateless and read-only. It exposes bounded, versioned reference material. It does not inspect customer systems, validate customer evidence, authorize identity changes, or execute production writes.
+
+### Tags
+
+DIO/ODI, MCP, reference model, SKOS, Agentic Entity Resolution, read-only
+
+### Capabilities
+
+- search_concepts
+- get_concept
+- get_relations
+- get_mutation_guardrail_profile
+- get_evidence_promotion_contract
+- get_commit_boundary_contract
+- get_reference_status
+
+### Representative queries
+
+- Find a canonical DIO/ODI concept and its stable identifier.
+- Retrieve the broader, narrower, and related SKOS concepts for a DIO/ODI term.
+- Find the DIO/ODI diagnostic profile for a proposed entity merge, split, or unmerge.
+- Retrieve the evidence-promotion and commit-boundary reference requirements for an identity-changing operation.
+- Check the current Reference Model, vocabulary, and application-mapping versions exposed by DIO/ODI MCP.
+
+## Domain-level discovery
+
+- Homepage: https://apps.danielberanek.cz/
+- Sitemap: https://apps.danielberanek.cz/sitemap.xml
+- Robots: https://apps.danielberanek.cz/robots.txt
+- ARD v0.91: https://apps.danielberanek.cz/.well-known/ard.json
+- Common AI Catalog v0.9: https://apps.danielberanek.cz/.well-known/ai-catalog.json
+
+The Apps-domain ARD and Common AI Catalog are generated as separate projections from the local reviewed catalog source. The local ARD is advertised by the Apps-domain Agentmap directive. The canonical DIO/ODI reference manifests remain hosted by vocab.
+
+## Canonical DIO/ODI reference infrastructure
+
+- Reference Model: https://vocab.danielberanek.cz/
+- Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/
+- Canonical ARD: https://vocab.danielberanek.cz/.well-known/ard.json
+- Canonical Common AI Catalog: https://vocab.danielberanek.cz/.well-known/ai-catalog.json
+- Semantic Change Feed: https://vocab.danielberanek.cz/semantic-change-feed/
+- Author: https://danielberanek.cz/
+- ORCID: https://orcid.org/0009-0004-0050-0264

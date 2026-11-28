@@ -1,0 +1,45 @@
+# Daniel Beránek Apps
+
+> Public applications and interfaces by Daniel Beránek, covering agentic entity-resolution planning and the DIO/ODI reference service.
+
+## Applications and interfaces
+
+- [Agentic Entity Resolution Guardrail Planner](https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/) — A published design-time Agent Skill for investigating agent-proposed MERGE, SPLIT, UNMERGE and supported identity-changing operations, then producing reviewable recommendations and structured engineering plans. It does not execute mutations or authorize production writes. Version: 0.4.2.
+  - Human-facing overview: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/
+  - Extended product context: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/llms-full.txt
+  - Capability: entity_resolution_planning
+  - Capability: merge_planning
+  - Capability: split_planning
+  - Capability: unmerge_planning
+  - Capability: evidence_and_provenance_review
+  - Capability: authorization_requirements
+  - Capability: commit_boundary_planning
+  - Capability: engineering_handoff
+
+- [DIO/ODI MCP Reference Service](https://mcp.danielberanek.cz/mcp/server-card) — Public, stateless, read-only MCP Streamable HTTP service exposing the DIO/ODI Reference Model, canonical SKOS vocabulary, and selected derived Agentic ER and Policy-as-Code reference mappings. It does not inspect integrating applications, validate evidence, authorize mutations, or execute production writes. Version: 0.1.4.
+  - Human-facing service overview: https://mcp.danielberanek.cz/
+  - MCP endpoint: https://mcp.danielberanek.cz/mcp
+  - Service context: https://mcp.danielberanek.cz/llms.txt
+  - Capability: search_concepts
+  - Capability: get_concept
+  - Capability: get_relations
+  - Capability: get_mutation_guardrail_profile
+  - Capability: get_evidence_promotion_contract
+  - Capability: get_commit_boundary_contract
+  - Capability: get_reference_status
+
+## Discovery and machine-readable metadata
+
+- Homepage: https://apps.danielberanek.cz/
+- Sitemap: https://apps.danielberanek.cz/sitemap.xml
+- Robots: https://apps.danielberanek.cz/robots.txt
+- Apps-domain ARD manifest: https://apps.danielberanek.cz/.well-known/ard.json
+- Apps-domain Common AI Catalog: https://apps.danielberanek.cz/.well-known/ai-catalog.json
+- Reviewed catalog source: https://github.com/dan-beranek-apps/dan-beranek-apps.github.io/blob/main/discovery/catalog-source.json
+- Source repository: https://github.com/dan-beranek-apps/dan-beranek-apps.github.io
+- Canonical DIO/ODI Reference Model: https://vocab.danielberanek.cz/
+- Canonical DIO/ODI ARD and AI Catalog: https://vocab.danielberanek.cz/.well-known/ard.json and https://vocab.danielberanek.cz/.well-known/ai-catalog.json
+
+The Apps-domain ARD and Common AI Catalog describe resources published or exposed through this Apps directory. They are intentionally distinct from the canonical DIO/ODI reference manifests hosted by vocab.
+
+For expanded product descriptions, capabilities, representative queries and integration boundaries, see [llms-full.txt](https://apps.danielberanek.cz/llms-full.txt).
