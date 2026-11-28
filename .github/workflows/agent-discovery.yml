@@ -5,22 +5,32 @@ on:
     paths:
       - "discovery/**"
       - "scripts/generate_agent_discovery.py"
+      - "scripts/generate_site_discovery.py"
       - ".well-known/**"
       - ".github/workflows/agent-discovery.yml"
       - "index.html"
       - "metadata/**"
       - "scripts/generate_entity_identity.py"
       - "scripts/validate_structured_data.py"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "llms-full.txt"
   pull_request:
     paths:
       - "discovery/**"
       - "scripts/generate_agent_discovery.py"
+      - "scripts/generate_site_discovery.py"
       - ".well-known/**"
       - ".github/workflows/agent-discovery.yml"
       - "index.html"
       - "metadata/**"
       - "scripts/generate_entity_identity.py"
       - "scripts/validate_structured_data.py"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "llms-full.txt"
 
 permissions:
   contents: read
@@ -31,12 +41,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Validate generated manifests
         run: python scripts/generate_agent_discovery.py --check
+      - name: Validate sitemap and LLM discovery files
+        run: python scripts/generate_site_discovery.py --check
       - name: Verify and validate Entity Registry JSON-LD projection
         run: python scripts/generate_entity_identity.py --check
       - name: Validate homepage structured data
