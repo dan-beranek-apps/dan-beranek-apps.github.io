@@ -1,0 +1,24 @@
+name: Validate Apps IndexNow key
+
+on:
+  push:
+    paths:
+      - "b501a3939df31b5acfd149f14c97d6b2.txt"
+      - ".github/workflows/validate-indexnow-key.yml"
+  pull_request:
+    paths:
+      - "b501a3939df31b5acfd149f14c97d6b2.txt"
+      - ".github/workflows/validate-indexnow-key.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the exact host key file
+        run: |
+          test -f "b501a3939df31b5acfd149f14c97d6b2.txt"
+          test "$(cat "b501a3939df31b5acfd149f14c97d6b2.txt")" = "b501a3939df31b5acfd149f14c97d6b2"
