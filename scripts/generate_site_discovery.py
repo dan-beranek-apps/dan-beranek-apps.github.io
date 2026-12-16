@@ -71,6 +71,7 @@ def lastmod_for_homepage() -> str:
     except ValueError as exc:
         raise ValueError(f"Git returned an invalid homepage commit date: {exc}") from exc
     latest = max(parsed_dates)
+    print(f"Homepage sitemap lastmod resolved from non-merge history: {latest.isoformat()}")
     if latest > date.today():
         raise ValueError(f"Homepage commit date is in the future: {latest.isoformat()}")
     return latest.isoformat()
