@@ -47,10 +47,15 @@ def read_source() -> dict:
 
 
 def lastmod_for_homepage() -> str:
-    """Use the last Git change to the actual homepage, not the current build time."""
+    """Use the newest non-merge Git change to the homepage, not the build time.
+
+    Pull-request merge refs can have multiple parent histories. Selecting the
+    first path result can incorrectly prefer the base branch's older homepage
+    commit; compare the dated content commits across both histories instead.
+    """
     try:
         result = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", "index.html"],
+            ["git", "log", "--no-merges", "--format=%cs", "--", "index.html"],
             cwd=ROOT,
             check=True,
             capture_output=True,
@@ -58,14 +63,18 @@ def lastmod_for_homepage() -> str:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         raise ValueError("Cannot derive homepage lastmod from Git history; build with repository history available.") from exc
-    value = result.stdout.strip()
+    values = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if not values:
+        raise ValueError("Git history contains no non-merge change to index.html.")
     try:
-        parsed = date.fromisoformat(value)
+        parsed_dates = [date.fromisoformat(value) for value in values]
     except ValueError as exc:
-        raise ValueError(f"Git did not return a valid homepage commit date: {value!r}") from exc
-    if parsed > date.today():
-        raise ValueError(f"Homepage commit date is in the future: {value}")
-    return parsed.isoformat()
+        raise ValueError(f"Git returned an invalid homepage commit date: {exc}") from exc
+    latest = max(parsed_dates)
+    print(f"Homepage sitemap lastmod resolved from non-merge history: {latest.isoformat()}")
+    if latest > date.today():
+        raise ValueError(f"Homepage commit date is in the future: {latest.isoformat()}")
+    return latest.isoformat()
 
 
 def short_context(source: dict) -> str:
