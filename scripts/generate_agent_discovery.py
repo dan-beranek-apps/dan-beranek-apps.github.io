@@ -120,7 +120,7 @@ def project_ard(source: dict) -> dict:
 def project_ai_catalog(source: dict) -> dict:
     return {
         "specVersion": AI_CATALOG_SPEC_VERSION,
-        "host": source["host"],
+        "host": {key: source["host"][key] for key in ("displayName", "identifier", "documentationUrl")},
         "entries": [
             {
                 "identifier": "urn:air:apps.danielberanek.cz:catalog:canonical",
