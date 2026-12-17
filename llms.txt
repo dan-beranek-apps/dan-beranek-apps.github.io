@@ -1,5 +1,7 @@
 # Daniel Beránek Apps
 
+Homepage H1: DIO/ODI Apps & AI Developer Tools
+
 > Public applications and interfaces by Daniel Beránek, covering agentic entity-resolution planning and the DIO/ODI reference service.
 
 ## Applications and interfaces

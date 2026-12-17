@@ -1,5 +1,7 @@
 # Daniel Beránek Apps — Full Context
 
+Homepage H1: DIO/ODI Apps & AI Developer Tools
+
 Directory: https://apps.danielberanek.cz/
 Publisher: Daniel Beránek Apps
 Host identifier: apps.danielberanek.cz

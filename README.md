@@ -6,6 +6,8 @@ A static directory of public applications and interfaces by Daniel Beránek.
 
 The reviewed source of truth is `discovery/catalog-source.json`. The generated manifests are published at:
 
+The `host.homepageHeadline` field is the canonical homepage H1. The structured-data validator checks it against the visible H1 and Schema.org `CollectionPage.headline`; the discovery generator mirrors it into both LLM context files.
+
 - ARD v0.91: `/.well-known/ard.json`
 - Common AI Catalog v0.9: `/.well-known/ai-catalog.json`
 
