@@ -2,6 +2,10 @@
 
 A static directory of public applications and interfaces by Daniel Beránek.
 
+## Homepage identity
+
+The `host.homepageHeadline` field is this site's authored H1 source. Its exact match with the visible homepage H1 and `CollectionPage.headline` is a local source-to-output integrity check, not a universal rule that every H1 must equal a website or organisation name. See the shared [DIO/ODI Project Landing-Page Identity and H1 Guidance](https://github.com/dan-beranek/dio-odi-reference-model/blob/main/docs/project-landing-page-identity-and-h1-guidance.md) for scope, exceptions, and the distinction between structural validation and semantic review.
+
 ## Agent discovery
 
 The reviewed source of truth is `discovery/catalog-source.json`. The generated manifests are published at:
