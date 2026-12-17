@@ -2,6 +2,7 @@
 """Validate the Apps homepage graph against its local page semantics and pinned identity registry."""
 from __future__ import annotations
 
+import html as html_lib
 import json
 from pathlib import Path
 from urllib.parse import urlparse
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
 LOCK = json.loads((ROOT / "metadata/entity-registry.lock.json").read_text(encoding="utf-8"))
 REGISTRY = json.loads((ROOT / LOCK["snapshot_path"]).read_text(encoding="utf-8"))
+CATALOG_SOURCE = json.loads((ROOT / "discovery/catalog-source.json").read_text(encoding="utf-8"))
+HOMEPAGE_HEADLINE = CATALOG_SOURCE["host"]["homepageHeadline"]
 
 PERSON_ID = "https://danielberanek.cz/#person"
 PROFILE_URL = "https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/"
@@ -80,6 +83,11 @@ require(mcp_api.get("url") == mcp_entity["url"], "MCP API endpoint differs from 
 page = nodes[PAGE_ID]
 require(page.get("@type") == "CollectionPage" and page.get("isPartOf", {}).get("@id") == WEBSITE_ID,
         "Apps homepage must be a CollectionPage within the Apps WebSite.")
+h1_matches = re.findall(r'<h1\b[^>]*>(.*?)</h1>', html, flags=re.I | re.S)
+require(len(h1_matches) == 1, "Apps homepage must contain exactly one H1.")
+actual_h1 = html_lib.unescape(re.sub(r"<[^>]+>", "", h1_matches[0])).strip()
+require(actual_h1 == HOMEPAGE_HEADLINE, "Visible Apps homepage H1 differs from the canonical catalog headline.")
+require(page.get("headline") == HOMEPAGE_HEADLINE, "Schema.org CollectionPage.headline differs from the canonical catalog headline.")
 require(page.get("mainEntity", {}).get("@id") == ITEM_LIST_ID,
         "Apps CollectionPage must identify its ItemList as mainEntity.")
 
