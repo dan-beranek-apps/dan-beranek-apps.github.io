@@ -3,7 +3,8 @@
   "host": {
     "displayName": "Daniel Beránek Apps",
     "identifier": "apps.danielberanek.cz",
-    "documentationUrl": "https://apps.danielberanek.cz/"
+    "documentationUrl": "https://apps.danielberanek.cz/",
+    "homepageHeadline": "DIO/ODI Apps & AI Developer Tools"
   },
   "entries": [
     {
