@@ -28,6 +28,8 @@ def read_source() -> dict:
         raise ValueError(f"Cannot read valid JSON from discovery/catalog-source.json: {exc}") from exc
     if source.get("host", {}).get("identifier") != "apps.danielberanek.cz":
         raise ValueError("Discovery catalog host must remain apps.danielberanek.cz.")
+    if not isinstance(source.get("host", {}).get("homepageHeadline"), str) or not source["host"]["homepageHeadline"].strip():
+        raise ValueError("Discovery catalog requires the canonical homepage H1.")
     entries = source.get("entries")
     if not isinstance(entries, list) or not entries:
         raise ValueError("Discovery catalog requires at least one entry.")
@@ -81,6 +83,8 @@ def short_context(source: dict) -> str:
     lines = [
         "# Daniel Beránek Apps",
         "",
+        f"Homepage H1: {source['host']['homepageHeadline']}",
+        "",
         "> Public applications and interfaces by Daniel Beránek, covering agentic entity-resolution planning and the DIO/ODI reference service.",
         "",
         "## Applications and interfaces",
@@ -127,6 +131,8 @@ def full_context(source: dict) -> str:
     host = source["host"]
     lines = [
         "# Daniel Beránek Apps — Full Context",
+        "",
+        f"Homepage H1: {host['homepageHeadline']}",
         "",
         f"Directory: {SITE_URL}",
         f"Publisher: {host['displayName']}",
