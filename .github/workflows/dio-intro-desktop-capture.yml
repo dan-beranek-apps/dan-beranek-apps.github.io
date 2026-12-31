@@ -1,0 +1,136 @@
+name: DIO Intro desktop screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design-preview/dio-intro/**"
+      - ".github/workflows/dio-intro-desktop-capture.yml"
+      - "!design-preview/dio-intro/captures/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dio-intro-desktop-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture the deployed desktop preview
+        env:
+          PREVIEW_URL: https://apps.danielberanek.cz/design-preview/dio-intro/
+        run: |
+          mkdir -p design-preview/dio-intro/captures
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({
+              viewport: { width: 1600, height: 1100 },
+              deviceScaleFactor: 1
+            });
+            const failures = [];
+            const responses = [];
+            page.on('requestfailed', r => failures.push({
+              url: r.url(), error: r.failure()?.errorText || 'request failed'
+            }));
+            page.on('response', r => {
+              if (r.url().includes('dio-intro') || r.url().endsWith('.svg')) {
+                responses.push({ url: r.url(), status: r.status() });
+              }
+              if (r.status() >= 400) failures.push({ url: r.url(), status: r.status() });
+            });
+            const url = process.env.PREVIEW_URL + '?capture=' + Date.now();
+            await page.goto(url, { waitUntil: 'networkidle', timeout: 90000 });
+            await page.waitForSelector('#preview', { timeout: 30000 });
+            await page.waitForTimeout(1000);
+
+            const report = await page.evaluate(() => ({
+              title: document.title,
+              url: location.href,
+              viewport: { width: innerWidth, height: innerHeight },
+              theme: document.querySelector('#preview')?.dataset.theme,
+              stylesheets: [...document.styleSheets].map(s => s.href),
+              stageBackgroundImage: getComputedStyle(
+                document.querySelector('.site-stage'), '::after'
+              ).backgroundImage,
+              networkLayers: {
+                ambientSvg: [...document.querySelectorAll('.site-stage')].map(el =>
+                  getComputedStyle(el, '::after').backgroundImage
+                ),
+                oldSpaceWebDisplay: getComputedStyle(
+                  document.querySelector('.space-web') || document.body
+                ).display,
+                sphereVolumeDisplay: getComputedStyle(
+                  document.querySelector('.sphere-volume') || document.body
+                ).display,
+                vertexCount: document.querySelectorAll('.hex-vertex').length
+              }
+            }));
+
+            const variants = [
+              ['original', '01-original'],
+              ['qwen', '02-qwen'],
+              ['dio4oss', '03-dio4oss'],
+              ['contrast', '04-contrast']
+            ];
+            for (const [theme, file] of variants) {
+              const tab = page.locator('[data-theme-choice="' + theme + '"]');
+              if (await tab.count()) await tab.click();
+              await page.waitForTimeout(450);
+              await page.screenshot({
+                path: 'design-preview/dio-intro/captures/desktop-1600x1100-' + file + '.png',
+                fullPage: true,
+                animations: 'disabled'
+              });
+            }
+            report.capturedAt = new Date().toISOString();
+            report.failures = failures;
+            report.responses = responses;
+            fs.writeFileSync(
+              'design-preview/dio-intro/captures/capture-report.json',
+              JSON.stringify(report, null, 2) + '\n'
+            );
+            await browser.close();
+            if (failures.length) {
+              console.error('Browser capture recorded network failures:', failures);
+            }
+          })().catch(err => {
+            console.error(err);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Commit screenshots to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design-preview/dio-intro/captures/
+          if git diff --cached --quiet; then
+            echo "No screenshot changes to commit."
+            exit 0
+          fi
+          git commit -m "Add DIO Intro desktop preview screenshots"
+          git push origin HEAD:main
