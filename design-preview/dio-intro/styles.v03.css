@@ -257,7 +257,7 @@ h1 em{color:var(--title-accent);font-style:normal;text-shadow:0 0 30px color-mix
   .palette span{width:13px;height:13px}
   .sandbox-disclaimer{text-align:left;font-size:8px}
   .ambient{filter:blur(54px);opacity:.48}
-  .site-stage::after{background-size:100% 100%;opacity:.94}
+  .site-stage::after{background-image:url("ambient-network-mobile.v03.svg?v=03-layered");background-size:100% 100%;opacity:.94}
 }
 @media (max-width:400px){
   .header-tools{font-size:9px}
