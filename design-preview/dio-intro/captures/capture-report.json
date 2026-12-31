@@ -1,0 +1,41 @@
+{
+  "title": "DIO Intro — vizuální směry 0.2",
+  "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=1798753808911",
+  "viewport": {
+    "width": 1600,
+    "height": 1100
+  },
+  "theme": "dio4oss",
+  "stylesheets": [
+    "https://apps.danielberanek.cz/design-preview/dio-intro/styles.css"
+  ],
+  "stageBackgroundImage": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg\")",
+  "networkLayers": {
+    "ambientSvg": [
+      "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg\")"
+    ],
+    "oldSpaceWebDisplay": "block",
+    "sphereVolumeDisplay": "block",
+    "vertexCount": 6
+  },
+  "capturedAt": "2026-12-31T21:50:16.316Z",
+  "failures": [],
+  "responses": [
+    {
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=1798753808911",
+      "status": 200
+    },
+    {
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.js",
+      "status": 200
+    },
+    {
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.css",
+      "status": 200
+    },
+    {
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg",
+      "status": 200
+    }
+  ]
+}
