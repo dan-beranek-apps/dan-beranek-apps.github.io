@@ -11,7 +11,42 @@ Reviewed source: https://github.com/dan-beranek-apps/dan-beranek-apps.github.io/
 
 This domain is a compact directory and discovery surface for public applications and interfaces by Daniel Beránek. Its local ARD and Common AI Catalog are generated from the reviewed source file discovery/catalog-source.json. They describe the resources published or exposed through this Apps directory; they do not replace the canonical DIO/ODI reference manifests on vocab.danielberanek.cz.
 
-## 1. Agentic Entity Resolution Guardrail Planner
+## 1. DIO Intro
+
+- Identifier: urn:air:apps.danielberanek.cz:webapp:dio-intro
+- Media type: text/html
+- Resource URL: https://apps.danielberanek.cz/dio-intro/
+
+A Czech-first, English-parallel interactive introduction to Digital Identity Optimization. It explains digital identity, the six Semantic Connectome dimensions and reconstruction by human and machine observers, and offers a browser-side entity evidence inventory with JSON and Markdown export. It does not retrieve live data or produce an automated DIO score.
+
+- Human-facing application: https://apps.danielberanek.cz/dio-intro/
+- English version: https://apps.danielberanek.cz/dio-intro/en/
+- Browser-local LLM context: https://apps.danielberanek.cz/dio-intro/llms.txt
+- Source repository: https://github.com/dan-beranek-apps/dio-intro
+
+DIO Intro is the direct public entry point to DIO. The Entity Explorer structures user-supplied information locally in the browser and supports JSON/Markdown exports. It does not retrieve live footprints, query AI models, verify source claims or calculate an automated DIO score.
+
+### Tags
+
+Digital Identity Optimization, DIO, Semantic Connectome, digital identity, identity reconstruction, public cognitive space, entity exploration, Czech, English
+
+### Capabilities
+
+- bilingual_dio_introduction
+- six_dimension_semantic_connectome_explorer
+- browser_side_entity_evidence_inventory
+- identity_reconstruction_exploration
+- client_side_json_markdown_export
+
+### Representative queries
+
+- What is Digital Identity Optimization (DIO), and how does it differ from SEO, GEO and AIO?
+- What are the six dimensions of the Semantic Connectome?
+- How can distributed digital representations shape identity reconstruction by AI systems?
+- Try a Czech-first interactive DIO entity evidence inventory and export it as JSON or Markdown.
+- How does DIO address entity visibility in AI systems, search engines and the public cognitive space?
+
+## 2. Agentic Entity Resolution Guardrail Planner
 
 - Identifier: urn:air:apps.danielberanek.cz:skill:agentic-entity-resolution-guardrail-planner
 - Media type: text/html
@@ -51,7 +86,7 @@ Agent Skill, Agentic Entity Resolution, DIO/ODI, identity changes, MERGE, SPLIT,
 - Identify evidence, provenance, conflict, authorization and downstream-impact requirements for a proposed entity change.
 - Determine commit-boundary, failure-recovery and validation requirements before a persistent identity change.
 
-## 2. DIO/ODI MCP Reference Service
+## 3. DIO/ODI MCP Reference Service
 
 - Identifier: urn:air:apps.danielberanek.cz:mcp:dio-odi-reference
 - Media type: application/mcp-server-card+json

@@ -8,6 +8,42 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:apps.danielberanek.cz:webapp:dio-intro",
+      "displayName": "DIO Intro",
+      "type": "text/html",
+      "url": "https://apps.danielberanek.cz/dio-intro/",
+      "description": "A Czech-first, English-parallel interactive introduction to Digital Identity Optimization. It explains digital identity, the six Semantic Connectome dimensions and reconstruction by human and machine observers, and offers a browser-side entity evidence inventory with JSON and Markdown export. It does not retrieve live data or produce an automated DIO score.",
+      "tags": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Semantic Connectome",
+        "digital identity",
+        "identity reconstruction",
+        "public cognitive space",
+        "entity exploration",
+        "Czech",
+        "English"
+      ],
+      "sitemapUrls": [
+        "https://apps.danielberanek.cz/dio-intro/",
+        "https://apps.danielberanek.cz/dio-intro/en/"
+      ],
+      "capabilities": [
+        "bilingual_dio_introduction",
+        "six_dimension_semantic_connectome_explorer",
+        "browser_side_entity_evidence_inventory",
+        "identity_reconstruction_exploration",
+        "client_side_json_markdown_export"
+      ],
+      "representativeQueries": [
+        "What is Digital Identity Optimization (DIO), and how does it differ from SEO, GEO and AIO?",
+        "What are the six dimensions of the Semantic Connectome?",
+        "How can distributed digital representations shape identity reconstruction by AI systems?",
+        "Try a Czech-first interactive DIO entity evidence inventory and export it as JSON or Markdown.",
+        "How does DIO address entity visibility in AI systems, search engines and the public cognitive space?"
+      ]
+    },
+    {
       "identifier": "urn:air:apps.danielberanek.cz:skill:agentic-entity-resolution-guardrail-planner",
       "displayName": "Agentic Entity Resolution Guardrail Planner",
       "type": "text/html",

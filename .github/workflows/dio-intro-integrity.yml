@@ -1,0 +1,46 @@
+name: Verify DIO Intro deployment sync
+
+on:
+  pull_request:
+    paths:
+      - "dio-intro/**"
+      - "metadata/dio-intro-deployment.json"
+      - "metadata/entity-registry.lock.json"
+      - "metadata/entity-registry.snapshot.json"
+      - "scripts/validate_dio_intro_deployment.py"
+      - ".github/workflows/dio-intro-integrity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "dio-intro/**"
+      - "metadata/dio-intro-deployment.json"
+      - "metadata/entity-registry.lock.json"
+      - "metadata/entity-registry.snapshot.json"
+      - "scripts/validate_dio_intro_deployment.py"
+      - ".github/workflows/dio-intro-integrity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dio-intro-integrity
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Apps host
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Verify pinned DIO Intro source and published directory
+        run: python scripts/validate_dio_intro_deployment.py

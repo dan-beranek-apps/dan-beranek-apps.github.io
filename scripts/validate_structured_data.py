@@ -21,6 +21,7 @@ PAGE_ID = "https://apps.danielberanek.cz/#webpage"
 ITEM_LIST_ID = "https://apps.danielberanek.cz/#applications"
 PLANNER_PAGE_ID = "https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/#webpage"
 MCP_PAGE_ID = "https://mcp.danielberanek.cz/#webpage"
+DIO_INTRO_PAGE_ID = "https://apps.danielberanek.cz/dio-intro/#webpage"
 
 
 def require(condition: bool, message: str) -> None:
@@ -45,6 +46,7 @@ require(len(LOCK.get("registry_commit", "")) == 40, "Entity Registry must be pin
 person_entity = entity("person-daniel-beranek")
 planner_entity = entity("software-agentic-er-guardrail-planner")
 mcp_entity = entity("service-dio-odi-mcp-api")
+dio_intro_entity = entity("software-dio-intro")
 
 html = HTML.read_text(encoding="utf-8")
 import re
@@ -60,7 +62,8 @@ require(len(nodes) == len(graph), "Every graph node must have a unique, non-empt
 person_id = person_entity["@id"]
 planner_id = planner_entity["@id"]
 mcp_api_id = mcp_entity["@id"]
-required_ids = {person_id, WEBSITE_ID, PAGE_ID, ITEM_LIST_ID, planner_id, mcp_api_id}
+dio_intro_id = dio_intro_entity["@id"]
+required_ids = {person_id, WEBSITE_ID, PAGE_ID, ITEM_LIST_ID, planner_id, mcp_api_id, dio_intro_id}
 missing = required_ids - set(nodes)
 require(not missing, "Missing graph nodes: " + ", ".join(sorted(missing)))
 
@@ -80,6 +83,14 @@ require(mcp_api.get("@type") == "WebAPI", "MCP endpoint identity must remain a W
 require(mcp_api.get("name") == mcp_entity["name"], "MCP API name differs from the Entity Registry.")
 require(mcp_api.get("url") == mcp_entity["url"], "MCP API endpoint differs from the Entity Registry.")
 
+dio_intro = nodes[dio_intro_id]
+require(dio_intro.get("@type") == "WebApplication", "DIO Intro identity must remain a WebApplication.")
+require(dio_intro.get("name") == dio_intro_entity["name"], "DIO Intro name differs from the Entity Registry.")
+require(dio_intro.get("url") == dio_intro_entity["url"], "DIO Intro URL differs from the Entity Registry.")
+require(dio_intro.get("creator", {}).get("@id") == person_id, "DIO Intro creator must reference the canonical Person.")
+require(dio_intro.get("isPartOf", {}).get("@id") == WEBSITE_ID, "DIO Intro must be part of the Apps WebSite.")
+require(dio_intro.get("mainEntityOfPage", {}).get("@id") == DIO_INTRO_PAGE_ID, "DIO Intro must reference its direct application page.")
+
 page = nodes[PAGE_ID]
 require(page.get("@type") == "CollectionPage" and page.get("isPartOf", {}).get("@id") == WEBSITE_ID,
         "Apps homepage must be a CollectionPage within the Apps WebSite.")
@@ -93,8 +104,8 @@ require(page.get("mainEntity", {}).get("@id") == ITEM_LIST_ID,
 
 items = nodes[ITEM_LIST_ID].get("itemListElement", [])
 item_ids = [item.get("item", {}).get("@id") for item in items]
-require(item_ids == [planner_id, mcp_api_id],
-        "Apps ItemList must point to the canonical Planner and MCP entities.")
+require(item_ids == [dio_intro_id, planner_id, mcp_api_id],
+        "Apps ItemList must point to DIO Intro, the Planner and the MCP service.")
 require(planner.get("mainEntityOfPage", {}).get("@id") == PLANNER_PAGE_ID,
         "Planner software must point to its canonical product page.")
 require(mcp_api.get("mainEntityOfPage", {}).get("@id") == MCP_PAGE_ID,
@@ -110,5 +121,5 @@ for node in graph:
 print(
     "Apps homepage JSON-LD is valid against Entity Registry "
     f"v{REGISTRY['registry_version']}: Person, Planner SoftwareApplication, MCP WebAPI, "
-    "CollectionPage and ItemList."
+    "DIO Intro WebApplication, CollectionPage and ItemList."
 )

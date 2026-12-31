@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#111113">
   <title>DIO/ODI Apps &amp; AI Developer Tools | Daniel Beránek</title>
-  <meta name="description" content="Public developer tools for agentic entity resolution and DIO/ODI reference data: the Guardrail Planner and read-only MCP service.">
-  <meta name="keywords" content="Digital Identity Optimization, DIO, Ontology of Digital Identity, ODI, digital identity, identity reconstruction, artificial intelligence, DIO/ODI application directory, Agentic Entity Resolution Guardrail Planner, DIO/ODI MCP service, read-only reference interface, developer tools for entity resolution, entity resolution">
+  <meta name="description" content="Public applications by Daniel Beránek: DIO Intro, the Agentic Entity Resolution Guardrail Planner and the DIO/ODI MCP reference service.">
+  <meta name="keywords" content="Digital Identity Optimization, DIO, Ontology of Digital Identity, ODI, digital identity, Semantic Connectome, identity reconstruction, public cognitive space, DIO Intro, Entity Explorer, Agentic Entity Resolution Guardrail Planner, DIO/ODI MCP, developer tools">
   <meta name="author" content="Daniel Beránek">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://apps.danielberanek.cz/">
@@ -20,13 +20,13 @@
   <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DIO/ODI Apps &amp; AI Developer Tools | Daniel Beránek">
-  <meta property="og:description" content="Public applications and interfaces by Daniel Beránek.">
+  <meta property="og:description" content="DIO Intro, an Agentic Entity Resolution Planner and the read-only DIO/ODI MCP reference interface.">
   <meta property="og:url" content="https://apps.danielberanek.cz/">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Daniel Beránek Apps">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DIO/ODI Apps &amp; AI Developer Tools | Daniel Beránek">
-  <meta name="twitter:description" content="Public applications and interfaces by Daniel Beránek.">
+  <meta name="twitter:description" content="DIO Intro, an Agentic Entity Resolution Planner and the read-only DIO/ODI MCP reference interface.">
   <style>
     :root {
       color-scheme: dark;
@@ -73,7 +73,7 @@
     }
     .apps {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
       gap: 1.1rem;
     }
     .app {
@@ -158,7 +158,7 @@
       "url": "https://apps.danielberanek.cz/",
       "name": "DIO/ODI Apps & AI Developer Tools | Daniel Beránek",
       "headline": "DIO/ODI Apps & AI Developer Tools",
-      "description": "A compact directory of Daniel Beránek's public applications and interfaces: the Agentic Entity Resolution Guardrail Planner and the DIO/ODI MCP service.",
+      "description": "A compact directory of Daniel Beránek's public applications and interfaces: DIO Intro, the Agentic Entity Resolution Guardrail Planner and the DIO/ODI MCP reference service.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://apps.danielberanek.cz/#website"
@@ -184,18 +184,25 @@
       "@id": "https://apps.danielberanek.cz/#applications",
       "name": "Public applications and interfaces",
       "itemListOrder": "https://schema.org/ItemListUnordered",
-      "numberOfItems": 2,
+      "numberOfItems": 3,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "item": {
+            "@id": "https://apps.danielberanek.cz/dio-intro/#software"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "item": {
             "@id": "https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/#software"
           }
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "item": {
             "@id": "https://mcp.danielberanek.cz/#webapi"
           }
@@ -251,6 +258,75 @@
         "@id": "https://mcp.danielberanek.cz/#webpage"
       },
       "image": "https://mcp.danielberanek.cz/og-image.png"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://apps.danielberanek.cz/dio-intro/#software",
+      "name": "DIO Intro",
+      "url": "https://apps.danielberanek.cz/dio-intro/",
+      "description": "A Czech-first, English-parallel interactive introduction to Digital Identity Optimization. It explains digital identity, the six Semantic Connectome dimensions and reconstruction by human and machine observers, and offers a browser-side entity evidence inventory with JSON and Markdown export. It does not retrieve live data or produce an automated DIO score.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": [
+        "cs",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "image": "https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg",
+      "author": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "creator": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "isPartOf": {
+        "@id": "https://apps.danielberanek.cz/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://apps.danielberanek.cz/dio-intro/#webpage"
+      },
+      "about": [
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#DIO"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#EntityDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#RepresentationDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#InterpretationDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#TrustDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#RelationshipDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionDimension"
+        }
+      ],
+      "featureList": [
+        "Czech-first introduction with a parallel English version",
+        "Interactive exploration of the six Semantic Connectome dimensions",
+        "Browser-side entity evidence inventory",
+        "Side-by-side reference and observer reconstruction inputs",
+        "Client-side JSON and Markdown exports"
+      ],
+      "keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "digital identity",
+        "identity reconstruction",
+        "Semantic Connectome",
+        "entity exploration",
+        "public cognitive space"
+      ]
     }
   ]
 }
@@ -273,6 +349,14 @@
     </header>
 
     <section class="apps" aria-label="Applications">
+      <a class="app" href="/dio-intro/" aria-labelledby="dio-intro-title">
+        <img src="/dio-intro/favicon.svg" width="512" height="512" alt="">
+        <h2 id="dio-intro-title">DIO Intro</h2>
+        <p>A Czech-first, English-parallel interactive introduction to Digital Identity Optimization, with six-dimensional Semantic Connectome exploration and a browser-side entity evidence inventory.</p>
+        <span class="open">Open DIO Intro ↗</span>
+      </a>
+
+
       <a class="app" href="/agentic-entity-resolution-guardrail-planner/" aria-labelledby="planner-title">
         <img
           src="https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/assets/branding/agentic-entity-resolution-guardrail-planner-logo.svg"

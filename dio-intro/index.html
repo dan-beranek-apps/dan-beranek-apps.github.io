@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1eee8">
+<title>DIO Intro — Co si o vaší značce skládá digitální svět?</title>
+<meta name="description" content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky.">
+<meta name="author" content="Daniel Beránek"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/"><link rel="alternate" hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"><link rel="alternate" hreflang="en" href="https://apps.danielberanek.cz/dio-intro/en/">
+<link rel="alternate" type="text/plain" href="/dio-intro/llms.txt" title="LLM context"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css"><script type="module" src="assets/app.js"></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="DIO Intro"><meta property="og:title" content="DIO Intro — Jakou identitu z vaší značky rekonstruuje digitální svět?"><meta property="og:description" content="Prozkoumejte digitální identitu, její reprezentace a to, jak ji rekonstruují lidští a strojoví pozorovatelé."><meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/"><meta property="og:locale" content="cs_CZ"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DIO Intro — šest vzájemně podmíněných dimenzí digitální identity."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DIO Intro — Jakou identitu z vaší značky rekonstruuje digitální svět?"><meta name="twitter:description" content="Prozkoumejte digitální identitu, její reprezentace a rekonstrukci."><meta name="twitter:image" content="https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg"><meta name="twitter:image:alt" content="DIO Intro — šest dimenzí Semantic Connectome.">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://apps.danielberanek.cz/dio-intro/#software",
+      "name": "DIO Intro",
+      "url": "https://apps.danielberanek.cz/dio-intro/",
+      "description": "A Czech-first, English-parallel interactive introduction to Digital Identity Optimization, digital identity reconstruction and entity visibility in AI systems, search engines and the public cognitive space.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": [
+        "cs",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "image": "https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg",
+      "author": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "creator": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "isPartOf": {
+        "@id": "https://apps.danielberanek.cz/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://apps.danielberanek.cz/dio-intro/#webpage"
+      },
+      "about": [
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#DIO"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ReferenceVocabulary"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#EntityDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#RepresentationDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#InterpretationDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#TrustDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#RelationshipDimension"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ReconstructionDimension"
+        }
+      ],
+      "featureList": [
+        "Czech-first introduction with a parallel English version",
+        "Interactive exploration of the six Semantic Connectome dimensions",
+        "Browser-side entity evidence inventory",
+        "Side-by-side reference and observer reconstruction inputs",
+        "Client-side JSON and Markdown exports"
+      ],
+      "keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "digital identity",
+        "identity reconstruction",
+        "Semantic Connectome",
+        "entity exploration",
+        "public cognitive space"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://apps.danielberanek.cz/dio-intro/#webpage",
+      "url": "https://apps.danielberanek.cz/dio-intro/",
+      "name": "DIO Intro — Co si o vaší značce skládá digitální svět?",
+      "description": "Úvod do Digital Identity Optimization s interaktivním průzkumem entity, šesti dimenzí Semantic Connectome a ukázkou rekonstrukce digitální identity.",
+      "inLanguage": "cs",
+      "isPartOf": {
+        "@id": "https://apps.danielberanek.cz/#website"
+      },
+      "author": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "mainEntity": {
+        "@id": "https://apps.danielberanek.cz/dio-intro/#software"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Přeskočit na obsah</a>
+<header><div class="shell head"><a class="brand" href="#top"><b>D<span>·</span></b><span><strong>DIO</strong><small>INTRO / 01</small></span></a><nav><a href="#explore" data-i18n="nav1">Prozkoumat</a><a href="#model" data-i18n="nav2">Základy DIO</a><a href="#questions" data-i18n="nav3">Otázky</a><a href="#ecosystem" data-i18n="nav4">Ekosystém</a></nav><div class="head-right"><div class="langs" role="group" aria-label="Language"><button data-lang="cs" class="active" aria-pressed="true">CZ</button><button data-lang="en" aria-pressed="false">EN</button></div><a class="head-cta" href="#explore" data-i18n="try">Zkusit demo ↗</a></div><details class="mobile"><summary>☰</summary><div><a href="#explore" data-i18n="nav1">Prozkoumat</a><a href="#model" data-i18n="nav2">Základy DIO</a><a href="#questions" data-i18n="nav3">Otázky</a><a href="#ecosystem" data-i18n="nav4">Ekosystém</a></div></details></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="shell hero-grid"><div class="hero-copy"><p class="eyebrow" data-i18n="eyebrow">Úvod do Digital Identity Optimization</p><h1 data-i18n="headline">Optimalizujete, co publikujete.<br><em>Ale jakou identitu z toho digitální svět skládá?</em></h1><p class="lead" data-i18n="lead">Vaše značka má digitální stopu. Vyhledávače, AI systémy i lidé z ní ale rekonstruují vlastní obraz. Podívejte se, z čeho vzniká — a co v něm může chybět.</p><div class="actions"><a class="btn primary" href="#explore" data-i18n="demo">Prozkoumat ukázku ↘</a><a class="plain" href="#model" data-i18n="learn">Nejdřív pochopit DIO →</a></div><p class="micro"><i></i><span data-i18n="micro">Bez registrace · Bez API klíče · Ukázka ihned v prohlížeči</span></p></div>
+<div class="art"><div class="art-top"><span data-i18n="arttop">SÉMANTICKÉ POLE / 6 DIMENZÍ</span><span>01—06</span></div><svg viewBox="0 0 600 500" role="img" aria-label="Semantic Connectome: six interconnected dimensions"><g fill="none" stroke="#ad7569" stroke-width="1.25"><path d="M300 250L300 45M300 250L475 130M300 250L475 370M300 250L300 455M300 250L125 370M300 250L125 130"/><path d="M125 130Q300 -5 475 130M475 130Q585 250 475 370M475 370Q300 505 125 370M125 370Q15 250 125 130"/><path d="M125 130L475 370M475 130L125 370M125 130L125 370M475 130L475 370" opacity=".3"/></g><g fill="#f8f5ef" stroke="#263044" stroke-width="1.5"><circle cx="300" cy="45" r="42"/><circle cx="475" cy="130" r="42"/><circle cx="475" cy="370" r="42"/><circle cx="300" cy="455" r="42"/><circle cx="125" cy="370" r="42"/><circle cx="125" cy="130" r="42"/></g><g fill="#202431" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700"><text x="300" y="49">ENTITY</text><text x="475" y="134">REPRESENTATION</text><text x="475" y="374">INTERPRETATION</text><text x="300" y="459">TRUST</text><text x="125" y="374">RELATIONSHIP</text><text x="125" y="134">RECONSTRUCTION</text></g><circle cx="300" cy="250" r="72" fill="#222735" stroke="#d7a58f" stroke-width="2"/><circle cx="300" cy="250" r="58" fill="#d58a70"/><g text-anchor="middle" fill="#252532" font-family="Arial" font-size="13" font-weight="800"><text x="300" y="245">DIGITAL</text><text x="300" y="264">IDENTITY</text></g></svg><p class="art-note" data-i18n="artnote">Nejde o lineární proces. Dimenze se vzájemně podmiňují.</p><small>DIO / SEMANTIC CONNECTOME</small></div></div><div class="shell hero-foot"><span data-i18n="scroll">SCROLL TO EXPLORE ↓</span><span>BRNO · DIGITAL IDENTITY OPTIMIZATION</span></div></section>
+<section class="definition"><div class="shell definition-grid"><p class="kicker" data-i18n="what">01 / CO JE DIO</p><div><h2 data-i18n="definitionTitle">Digitální identita není jen to, co o sobě zveřejníte.</h2><p class="definition-text" data-i18n="definition">Digital Identity Optimization (DIO) je aplikovaná disciplína zaměřená na záměrnou a systematickou optimalizaci podmínek, za nichž relevantní lidští a strojoví pozorovatelé rekonstruují digitální identitu entity. Součástí je optimalizace její viditelnosti v AI systémech, vyhledávačích a veřejném kognitivním prostoru.</p><a href="https://vocab.danielberanek.cz/dio-odi/" data-i18n="vocab" target="_blank" rel="noopener">DIO/ODI Reference Vocabulary ↗</a></div></div></section>
+<section class="explore" id="explore"><div class="shell"><div class="section-head"><div><p class="kicker" data-i18n="exploreK">02 / VYZKOUŠEJTE SI TO</p><h2 data-i18n="exploreTitle">Podívejte se na entitu jinak.</h2></div><p data-i18n="exploreLead">Otevřete předvyplněnou ukázku nebo zadejte vlastní entitu. Data zůstávají v tomto prohlížeči.</p></div>
+<div class="app"><div class="app-head"><div class="app-brand"><b>D·</b><span><strong>DIO Entity Explorer</strong><small data-i18n="appSub">Interaktivní úvodní analýza</small></span></div><span class="local"><i></i><span data-i18n="local">Zpracování v prohlížeči</span></span></div>
+<div class="tabs" role="tablist" aria-label="Assessment mode"><button id="demo-tab" class="selected" data-mode="demo" role="tab" aria-controls="assessment-panel" aria-selected="true" tabindex="0"><span>01</span><span data-i18n="demoTab">Ukázková entita</span></button><button id="custom-tab" data-mode="custom" role="tab" aria-controls="assessment-panel" aria-selected="false" tabindex="-1"><span>02</span><span data-i18n="customTab">Vlastní entita</span></button></div>
+<div class="app-body" id="assessment-panel" role="tabpanel" aria-labelledby="demo-tab"><form id="assessment"><div class="form-intro"><p class="kicker" id="case-kicker" data-i18n="sample">PŘÍPAD / ILUSTRATIVNÍ UKÁZKA</p><h3 data-i18n="formTitle">Co zůstane z identity, když ji někdo rekonstruuje?</h3><p data-i18n="formLead">Doplňte jednotlivé dimenze. Ukázka je předvyplněná; vlastní analýza začíná u informací, které vložíte.</p></div>
+<label for="entityName" data-i18n="entityLabel">Název entity</label><input id="entityName" name="entityName" required maxlength="120">
+<div class="fields">
+<div><label for="entity" data-i18n="entity">Entity</label><textarea id="entity" name="entity" rows="3"></textarea><small data-i18n="entityHint">Kdo nebo co je referent? Co ho identifikuje?</small></div>
+<div><label for="representation" data-i18n="representation">Representation</label><textarea id="representation" name="representation" rows="3"></textarea><small data-i18n="representationHint">Weby, profily, publikace, katalogy a další reprezentace.</small></div>
+<div><label for="interpretation" data-i18n="interpretation">Interpretation</label><textarea id="interpretation" name="interpretation" rows="3"></textarea><small data-i18n="interpretationHint">Jaký význam z dostupných podkladů vyvozují pozorovatelé?</small></div>
+<div><label for="trust" data-i18n="trust">Trust</label><textarea id="trust" name="trust" rows="3"></textarea><small data-i18n="trustHint">Co ovlivňuje důvěru v reprezentace a jejich zdroje?</small></div>
+<div><label for="relationship" data-i18n="relationship">Relationship</label><textarea id="relationship" name="relationship" rows="3"></textarea><small data-i18n="relationshipHint">Jaké vztahy a historické vazby jsou pro identitu významné?</small></div>
+<div><label for="reconstruction" data-i18n="reconstruction">Reconstruction</label><textarea id="reconstruction" name="reconstruction" rows="3"></textarea><small data-i18n="reconstructionHint">Vložte například odpověď AI nebo vlastní pozorování výsledné identity.</small></div></div>
+<div class="fields meta"><div><label for="observer" data-i18n="observer">Observer</label><select id="observer" name="observer"><option value="machine" data-i18n="machine">AI / vyhledávač</option><option value="human" data-i18n="human">Člověk</option><option value="mixed" data-i18n="mixed">Kombinace</option></select></div><div><label for="domain" data-i18n="domain">Observation domain</label><input id="domain" name="domain" data-i18n-ph="domainPh" placeholder="Např. ChatGPT, Google, odborný kontext"></div></div>
+<label for="sources" data-i18n="sources">Zdroje / evidence (jeden odkaz na řádek)</label><textarea id="sources" name="sources" rows="2" data-i18n-ph="sourcesPh" placeholder="https://…"></textarea>
+<p class="notice" data-i18n="notice">Nástroj strukturuje dodané informace. Neprovádí živé vyhledávání ani automatické sémantické ověření. Nevyplněná dimenze neznamená automaticky selhání identity.</p>
+<div class="form-actions"><button class="btn primary" type="submit" data-i18n="build">Sestavit přehled ↗</button><button class="btn secondary" type="button" id="reset" data-i18n="reset">Obnovit ukázku</button></div></form>
+<aside class="app-aside"><p class="kicker" data-i18n="scope">ROZSAH POZOROVÁNÍ</p><div class="orb">01<br><small>ENTITY</small></div><p data-i18n="asideText">DIO analýza vymezuje entitu, pozorovatele, dostupné reprezentace a kontext. Bez nich nelze výsledek správně interpretovat.</p><div><small data-i18n="asideObserver">Pozorovatel</small><strong data-i18n="asideObserverValue">Lidský / strojový</strong></div><div><small>Observation domain</small><strong data-i18n="asideDomain">Vymezený kontext</strong></div></aside></div>
+<section class="results" id="results" hidden><div class="result-head"><div><p class="kicker" data-i18n="resultK">VÝSTUP / PŘEHLED</p><h3 id="result-name"></h3></div><span data-i18n="inventory">Přehled dodaných podkladů</span></div><p data-i18n="resultNote">Přehled ukazuje, které dimenze jste popsali. Nehodnotí správnost ani kvalitu rekonstrukce.</p><div class="result-comparison"><article><span data-i18n="referenceHeading">REFERENCE / REPREZENTACE</span><p id="result-reference"></p></article><article><span data-i18n="reconstructionHeading">REKONSTRUKCE / POZOROVATEL</span><p id="result-reconstruction"></p></article></div><p class="comparison-note" data-i18n="comparisonNote">Texty jsou zobrazeny vedle sebe; aplikace automaticky nevyhodnocuje sémantické rozdíly.</p><div id="result-grid" class="result-grid"></div><div class="exports"><button class="btn dark" id="json">Exportovat JSON</button><button class="btn secondary" id="markdown">Exportovat Markdown</button><small data-i18n="localOnly">Nic se neodesílá na server.</small></div></section></div></div></div></section>
+<section class="model" id="model"><div class="shell"><div class="section-head"><div><p class="kicker" data-i18n="modelK">03 / ZÁKLADNÍ KOMPONENTY DIO</p><h2 data-i18n="modelTitle">Šest dimenzí. Jedna digitální identita.</h2></div><p data-i18n="modelLead">Semantic Connectome rozlišuje šest analytických dimenzí digitální identity. Nejde o lineární pipeline: jejich konfigurace a vzájemné vazby spoluutvářejí výslednou rekonstrukci.</p></div><div class="model-layout"><div class="map"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core"><small data-i18n="referent">JEDEN REFERENT</small><strong>ENTITY<br>IDENTITY</strong><small>SEMANTIC CONNECTOME</small></div><button class="node n1 active" data-dim="entity" aria-pressed="true"><small>01</small>Entity</button><button class="node n2" data-dim="representation" aria-pressed="false"><small>02</small>Representation</button><button class="node n3" data-dim="interpretation" aria-pressed="false"><small>03</small>Interpretation</button><button class="node n4" data-dim="trust" aria-pressed="false"><small>04</small>Trust</button><button class="node n5" data-dim="relationship" aria-pressed="false"><small>05</small>Relationship</button><button class="node n6" data-dim="reconstruction" aria-pressed="false"><small>06</small>Reconstruction</button></div><article class="detail" aria-live="polite"><div class="detail-top"><span data-i18n="dimDetail">DIMENZE / VÝKLAD</span><span id="dim-count">01 / 06</span></div><p id="dim-number">01</p><h3 id="dim-title">Entity</h3><p id="dim-desc"></p><blockquote id="dim-question"></blockquote><a id="dim-link" target="_blank" rel="noopener" href="https://vocab.danielberanek.cz/dio-odi/#EntityDimension" data-i18n="canonical">Kanonický koncept ↗</a></article></div><p class="model-note" data-i18n="modelNote">Šest dimenzí je analyticky rozlišitelných, ale vzájemně podmíněných. Schéma je didaktická vizualizace Semantic Connectome, nikoli procesní diagram.</p></div></section>
+<section class="visibility"><div class="shell visibility-grid"><div><p class="kicker" data-i18n="visK">04 / VIDITELNOST A VÝZNAM</p><h2 data-i18n="visTitle">Nestačí být nalezitelný. Záleží také na tom, co si z vás systém složí.</h2></div><div><p data-i18n="visLead">Viditelnost a rekonstrukce spolu souvisejí, nejsou však totožné. Entita může být dohledatelná, ale její reprezentace mohou být neúplné, rozporné nebo zasazené do chybného kontextu.</p><div class="vis-pair"><article><small>A</small><h3>Findability</h3><p data-i18n="findText">Lze entitu nalézt a získat její reprezentace?</p></article><article><small>B</small><h3>Reconstruction</h3><p data-i18n="reconstructText">Jakou identitu z dostupných reprezentací pozorovatel rekonstruuje?</p></article></div><p class="vis-emphasis" data-i18n="visEnd">DIO pracuje s podmínkami rekonstrukce identity a zároveň optimalizuje viditelnost entity v AI, vyhledávačích a veřejném kognitivním prostoru.</p></div></div></section>
+<section class="questions" id="questions"><div class="shell"><div class="section-head"><div><p class="kicker" data-i18n="faqK">05 / RYCHLÉ ODPOVĚDI</p><h2 data-i18n="faqTitle">DIO v několika otázkách.</h2></div><p data-i18n="faqLead">Stručný vstup do základních pojmů. Každá odpověď má cestu k hlubšímu zdroji.</p></div><div class="faq">
+<details open><summary data-i18n="q1">Co je DIO?</summary><p data-i18n="a1">Digital Identity Optimization je aplikovaná disciplína, která systematicky optimalizuje podmínky rekonstrukce digitální identity entity relevantními lidskými a strojovými pozorovateli. Zahrnuje také optimalizaci její viditelnosti v AI, vyhledávačích a veřejném kognitivním prostoru.</p><a href="https://vocab.danielberanek.cz/dio-odi/" data-i18n="refLink" target="_blank" rel="noopener">Kanonický Reference Vocabulary ↗</a></details>
+<details><summary data-i18n="qOdi">Co je ODI a jak souvisí s DIO?</summary><p data-i18n="aOdi">Ontology of Digital Identity (ODI) je teoretická meta-vrstva zabývající se digitální identitou a podmínkami její existence. Digital Identity Optimization (DIO) je aplikovaná disciplína zaměřená na systematickou optimalizaci podmínek rekonstrukce digitální identity entity. Jde o propojené, ale nezaměnitelné roviny.</p><a href="https://vocab.danielberanek.cz/dio-odi/" target="_blank" rel="noopener" data-i18n="odiRef">DIO/ODI Reference Vocabulary ↗</a></details>
+<details><summary data-i18n="q2">Jak se DIO liší od SEO, GEO a AIO?</summary><p data-i18n="a2">DIO není prostou náhradou těchto disciplín. Zaměřuje se na digitální identitu entity a podmínky, za nichž ji lidští a strojoví pozorovatelé rekonstruují. SEO, GEO a AIO mohou řešit související části širšího problému.</p><a href="https://orkg.org/comparisons/R2005150" data-i18n="compare" target="_blank" rel="noopener">Srovnání v ORKG ↗</a></details>
+<details><summary data-i18n="q3">Co je digitální entita?</summary><p data-i18n="a3">Entita je referent, o němž lze vytvářet a propojovat digitální reprezentace. Může jí být člověk, organizace, značka, produkt, místo nebo jiný identifikovatelný objekt.</p></details>
+<details><summary data-i18n="q4">Co znamená rekonstrukce identity?</summary><p data-i18n="a4">Pozorovatel skládá pracovní obraz entity z dostupných reprezentací, vztahů, kontextu a dalších signálů. Výsledná interpretace nemusí být totožná s tím, jak entita sama sebe zamýšlí představit.</p><a href="https://danielberanek.cz/manifest-dio/" data-i18n="manifest" target="_blank" rel="noopener">Manifest DIO/ODI ↗</a></details>
+<details><summary data-i18n="q5">Nahrazuje DIO SEO?</summary><p data-i18n="a5">Ne. DIO přináší širší analytický pohled na digitální identitu, její rekonstrukci a optimalizaci viditelnosti. SEO zůstává relevantní sadou postupů pro vyhledávací systémy; jejich cíle se mohou doplňovat.</p></details>
+</div></div></section>
+<section class="ecosystem" id="ecosystem"><div class="shell"><div class="section-head"><div><p class="kicker" data-i18n="ecoK">06 / POKRAČUJTE DÁL</p><h2 data-i18n="ecoTitle">Jedna aplikace. Širší odborný ekosystém.</h2></div><p data-i18n="ecoLead">DIO Intro je vstupní bod. Terminologie, manifest, metodologie a výzkumné výstupy mají vlastní kanonické zdroje.</p></div><div class="eco-grid">
+<a href="https://danielberanek.cz/manifest-dio/" target="_blank" rel="noopener"><small>01</small><span><b data-i18n="eco1">Manifest DIO/ODI</b><em data-i18n="eco1d">Základní východiska a koncepční kontext.</em></span>↗</a>
+<a href="https://vocab.danielberanek.cz/dio-odi/" target="_blank" rel="noopener"><small>02</small><span><b data-i18n="eco2">Reference Model</b><em data-i18n="eco2d">Kanonické koncepty, definice a sémantické vztahy.</em></span>↗</a>
+<a href="https://method.danielberanek.cz/" target="_blank" rel="noopener"><small>03</small><span><b>DIO Methodology</b><em data-i18n="eco3d">Metodologické principy a měřicí přístupy.</em></span>↗</a>
+<a href="https://orkg.org/comparisons/R2005150" target="_blank" rel="noopener"><small>04</small><span><b>DIO × SEO × GEO × AIO</b><em data-i18n="eco4d">Odborné srovnání v Open Research Knowledge Graph.</em></span>↗</a>
+<a href="https://apps.danielberanek.cz/" target="_blank" rel="noopener"><small>05</small><span><b>DIO Apps</b><em data-i18n="eco5d">Praktické aplikace a nástroje.</em></span>↗</a>
+<a href="https://mcp.danielberanek.cz/mcp" target="_blank" rel="noopener"><small>06</small><span><b>DIO/ODI MCP</b><em data-i18n="eco6d">Read-only rozhraní pro AI agenty a nástroje.</em></span>↗</a>
+</div></div></section>
+<section class="closing"><div class="shell"><p class="kicker" data-i18n="closingK">DIGITAL IDENTITY OPTIMIZATION</p><h2 data-i18n="closingTitle">Nejde jen o to, kde se objevíte.<br><em>Jde o to, jakou identitu z vás svět rekonstruuje.</em></h2><a class="btn primary" href="#explore" data-i18n="closingCta">Prozkoumat vlastní entitu ↗</a></div></section>
+</main>
+<footer><div class="shell foot"><a class="brand" href="#top"><b>D<span>·</span></b><span><strong>DIO</strong><small>INTRO / 01</small></span></a><span data-i18n="footer">Digital Identity Optimization · DIO Intro</span><a href="https://danielberanek.cz/" target="_blank" rel="noopener">Daniel Beránek ↗</a></div><div class="shell foot-bottom"><span>© Daniel Beránek</span><span>Independent Researcher · Brno, Czech Republic</span><a href="https://vocab.danielberanek.cz/dio-odi/">DIO/ODI Reference Model</a></div></footer>
+</body></html>

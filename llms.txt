@@ -2,9 +2,19 @@
 
 Homepage H1: DIO/ODI Apps & AI Developer Tools
 
-> Public applications and interfaces by Daniel Beránek, covering agentic entity-resolution planning and the DIO/ODI reference service.
+> Public applications and interfaces by Daniel Beránek, including DIO Intro, agentic entity-resolution planning and the DIO/ODI reference service.
 
 ## Applications and interfaces
+
+- [DIO Intro](https://apps.danielberanek.cz/dio-intro/) — A Czech-first, English-parallel interactive introduction to Digital Identity Optimization. It explains digital identity, the six Semantic Connectome dimensions and reconstruction by human and machine observers, and offers a browser-side entity evidence inventory with JSON and Markdown export. It does not retrieve live data or produce an automated DIO score.
+  - Human-facing overview: https://apps.danielberanek.cz/dio-intro/
+  - English version: https://apps.danielberanek.cz/dio-intro/en/
+  - LLM context: https://apps.danielberanek.cz/dio-intro/llms.txt
+  - Capability: bilingual_dio_introduction
+  - Capability: six_dimension_semantic_connectome_explorer
+  - Capability: browser_side_entity_evidence_inventory
+  - Capability: identity_reconstruction_exploration
+  - Capability: client_side_json_markdown_export
 
 - [Agentic Entity Resolution Guardrail Planner](https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/) — A published design-time Agent Skill for investigating agent-proposed MERGE, SPLIT, UNMERGE and supported identity-changing operations, then producing reviewable recommendations and structured engineering plans. It does not execute mutations or authorize production writes. Version: 0.4.2.
   - Human-facing overview: https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/
