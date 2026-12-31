@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="filament" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#78a8e8" stop-opacity=".16"/>
+      <stop offset=".42" stop-color="#b5d5ef" stop-opacity=".48"/>
+      <stop offset=".78" stop-color="#8adbb6" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#7eb8e5" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="filament-soft" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e9fe4" stop-opacity=".1"/>
+      <stop offset=".5" stop-color="#b5d9ec" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#69d0a6" stop-opacity=".16"/>
+    </linearGradient>
+    <filter id="diffuse" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="url(#filament)" stroke-width="1.15" opacity=".52">
+      <path d="M-70 118 C120 80 202 245 385 218 S633 74 810 130 S1075 306 1268 236 S1514 116 1680 194"/>
+      <path d="M-55 365 C144 282 267 445 438 395 S680 286 832 366 S1064 574 1265 489 S1490 395 1660 470"/>
+      <path d="M-40 718 C143 602 294 743 463 662 S710 536 865 641 S1105 821 1287 720 S1490 625 1660 744"/>
+      <path d="M132 -60 C95 102 282 175 273 335 S394 574 334 947"/>
+      <path d="M520 -65 C620 92 460 245 600 407 S842 625 768 960"/>
+      <path d="M950 -70 C825 95 1028 245 1002 405 S1197 641 1122 965"/>
+      <path d="M1378 -55 C1228 116 1450 263 1320 447 S1489 684 1412 958"/>
+    </g>
+    <g stroke="url(#filament-soft)" stroke-width=".8" opacity=".42">
+      <path d="M-40 210 C174 202 260 316 435 286 C612 256 699 170 852 216 S1121 381 1290 341 S1512 285 1650 330"/>
+      <path d="M-30 528 C162 455 290 576 470 535 S725 428 906 497 S1124 693 1301 634 S1493 553 1640 620"/>
+      <path d="M90 38 C250 150 345 112 460 190 S669 326 818 275 S1046 165 1185 223 S1405 385 1532 348"/>
+      <path d="M72 852 C235 704 353 816 493 742 S728 617 879 738 S1102 901 1253 827 S1445 718 1572 804"/>
+      <path d="M320 -25 C442 137 380 275 520 356 S750 410 790 532 S870 755 990 914"/>
+      <path d="M1120 -28 C1020 131 1170 264 1124 387 S1225 586 1190 740 S1310 857 1355 930"/>
+    </g>
+    <g stroke="url(#filament)" stroke-width=".65" opacity=".3">
+      <path d="M385 218 C410 292 417 341 438 395"/>
+      <path d="M438 395 C491 452 545 489 600 407"/>
+      <path d="M600 407 C672 380 748 342 832 366"/>
+      <path d="M832 366 C892 415 958 455 1002 405"/>
+      <path d="M1002 405 C1104 407 1181 445 1265 489"/>
+      <path d="M463 662 C500 591 546 494 600 407"/>
+      <path d="M865 641 C924 586 960 500 1002 405"/>
+      <path d="M1265 489 C1289 558 1299 620 1287 720"/>
+      <path d="M273 335 C332 321 389 302 435 286"/>
+      <path d="M852 216 C883 272 931 335 1002 405"/>
+      <path d="M1290 341 C1328 386 1348 420 1320 447"/>
+      <path d="M906 497 C895 552 883 594 865 641"/>
+    </g>
+  </g>
+  <g fill="#c6e4f6" opacity=".24" filter="url(#diffuse)">
+    <circle cx="385" cy="218" r="3"/><circle cx="438" cy="395" r="2.4"/><circle cx="600" cy="407" r="2.7"/>
+    <circle cx="832" cy="366" r="2.8"/><circle cx="1002" cy="405" r="2.5"/><circle cx="1265" cy="489" r="2.7"/>
+    <circle cx="463" cy="662" r="2.4"/><circle cx="865" cy="641" r="2.8"/><circle cx="1287" cy="720" r="2.4"/>
+    <circle cx="273" cy="335" r="2.1"/><circle cx="852" cy="216" r="2.2"/><circle cx="1290" cy="341" r="2.5"/>
+  </g>
+</svg>
