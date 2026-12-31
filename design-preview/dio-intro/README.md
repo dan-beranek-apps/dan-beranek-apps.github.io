@@ -25,3 +25,8 @@ The ambient network is integrated into the full-stage background as a diffuse, i
 - The background is full-stage and has no enclosing sphere, regular lattice, or central mesh object.
 - Connectome node fills and outline strokes have inline SVG fallbacks so a missing stylesheet cannot turn its six nodes black.
 - Desktop and mobile Chromium screenshots are captured from the deployed public preview by GitHub Actions; the report records loaded assets, computed fills, layout width, and network failures.
+
+
+### Mobile-specific composition — portrait
+
+The mobile stage uses a native portrait SVG (`ambient-network-mobile.v03.svg`) instead of stretching the landscape background. The same six-layer grammar is retained, but its paths, clusters and light fields are composed directly for a tall viewport. The desktop artwork remains unchanged.
