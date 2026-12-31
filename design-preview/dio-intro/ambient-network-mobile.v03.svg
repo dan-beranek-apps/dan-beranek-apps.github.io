@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="portrait-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e9ff0" stop-opacity=".05"/>
+      <stop offset=".42" stop-color="#a7cef5" stop-opacity=".42"/>
+      <stop offset=".78" stop-color="#8bdcc2" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#6da4d7" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="portrait-silver" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cb1d7" stop-opacity=".04"/>
+      <stop offset=".48" stop-color="#d5efff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#7acba9" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="portrait-mint" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#82aef0" stop-opacity=".08"/>
+      <stop offset=".5" stop-color="#c5e8ed" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#54d79e" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="portrait-bloom-blue">
+      <stop offset="0" stop-color="#7db7ff" stop-opacity=".24"/>
+      <stop offset=".4" stop-color="#438dd9" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#438dd9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="portrait-bloom-green">
+      <stop offset="0" stop-color="#68e6b1" stop-opacity=".2"/>
+      <stop offset=".42" stop-color="#3dc995" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#3dc995" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="portrait-node">
+      <stop offset="0" stop-color="#e7f6ff" stop-opacity=".95"/>
+      <stop offset=".2" stop-color="#b7e5ef" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#83d8c0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="portrait-far-blur" x="-45%" y="-35%" width="190%" height="170%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="portrait-mid-blur" x="-30%" y="-25%" width="160%" height="150%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="portrait-node-glow" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="portrait-grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="31" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .14"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Layer 1: non-circular light fields -->
+  <g opacity=".95">
+    <ellipse cx="70" cy="210" rx="155" ry="230" fill="url(#portrait-bloom-blue)" filter="url(#portrait-far-blur)"/>
+    <ellipse cx="330" cy="485" rx="170" ry="245" fill="url(#portrait-bloom-green)" filter="url(#portrait-far-blur)"/>
+    <ellipse cx="95" cy="850" rx="185" ry="190" fill="url(#portrait-bloom-blue)" filter="url(#portrait-far-blur)" opacity=".7"/>
+  </g>
+
+  <!-- Layer 2: blurred, deep filaments with different trajectories -->
+  <g fill="none" stroke-linecap="round" filter="url(#portrait-far-blur)" opacity=".55">
+    <path d="M-65 115 C36 45 90 225 176 174 S302 48 442 158" stroke="url(#portrait-blue)" stroke-width="14"/>
+    <path d="M-60 440 C50 345 92 504 190 482 S310 375 450 520" stroke="url(#portrait-mint)" stroke-width="13"/>
+    <path d="M-55 820 C32 712 112 892 198 840 S306 746 440 880" stroke="url(#portrait-blue)" stroke-width="12"/>
+    <path d="M110 -90 C220 68 42 174 158 300 S246 424 122 564 S236 750 72 1090" stroke="url(#portrait-mint)" stroke-width="13"/>
+    <path d="M430 180 C270 232 390 345 276 450 S350 640 230 744 S340 908 292 1080" stroke="url(#portrait-blue)" stroke-width="12"/>
+  </g>
+
+  <!-- Layer 3: middle-distance strands; not a repeated or symmetric mesh -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".62">
+    <path d="M-42 94 C24 68 68 172 132 151 C190 133 224 66 284 92 C332 112 356 174 430 132" stroke="url(#portrait-blue)" stroke-width="1.45"/>
+    <path d="M-40 330 C38 276 70 382 126 411 C184 441 222 350 284 380 C330 403 340 471 430 458" stroke="url(#portrait-mint)" stroke-width="1.25"/>
+    <path d="M-38 610 C42 548 76 626 126 674 C180 724 237 644 282 684 C320 718 343 773 426 752" stroke="url(#portrait-blue)" stroke-width="1.4"/>
+    <path d="M-34 890 C44 812 92 918 154 902 C216 886 264 802 326 842 C358 864 372 908 428 934" stroke="url(#portrait-mint)" stroke-width="1.2"/>
+    <path d="M92 -46 C166 70 74 157 142 246 C216 340 104 414 168 516 C218 596 106 700 162 784 C204 846 170 932 202 1040" stroke="url(#portrait-mint)" stroke-width="1.15"/>
+    <path d="M310 -54 C244 56 356 158 284 256 C220 345 354 416 282 520 C212 622 334 702 270 800 C236 850 296 934 252 1050" stroke="url(#portrait-blue)" stroke-width="1.35"/>
+    <path d="M-52 526 C42 464 70 546 118 586 C160 620 202 604 242 576" stroke="url(#portrait-blue)" stroke-width="1.1"/>
+    <path d="M184 238 C240 206 283 234 324 276 C348 302 373 308 420 300" stroke="url(#portrait-mint)" stroke-width="1.05"/>
+    <path d="M-42 742 C34 684 84 730 128 770 C164 804 206 808 248 782" stroke="url(#portrait-silver)" stroke-width="1"/>
+  </g>
+
+  <!-- Layer 4: local connections, three uneven clusters with open edges -->
+  <g fill="none" stroke="url(#portrait-mint)" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".5" stroke-width="1">
+      <path d="M28 202 C62 176 92 184 116 218"/>
+      <path d="M116 218 C149 200 174 215 186 248"/>
+      <path d="M92 184 C88 230 112 262 148 278"/>
+      <path d="M148 278 C184 274 210 294 220 328"/>
+      <path d="M28 202 C46 244 55 268 88 294"/>
+    </g>
+    <g opacity=".47" stroke-width=".95">
+      <path d="M206 502 C236 470 270 470 293 496"/>
+      <path d="M293 496 C326 484 352 510 360 544"/>
+      <path d="M270 470 C262 516 280 550 315 568"/>
+      <path d="M315 568 C346 570 367 588 379 620"/>
+      <path d="M206 502 C222 552 238 574 276 594"/>
+    </g>
+    <g opacity=".46" stroke-width="1.02">
+      <path d="M30 804 C64 772 96 778 124 810"/>
+      <path d="M124 810 C159 790 185 808 198 842"/>
+      <path d="M96 778 C90 824 112 856 148 874"/>
+      <path d="M148 874 C184 874 210 894 222 926"/>
+      <path d="M30 804 C42 852 60 878 94 898"/>
+    </g>
+  </g>
+
+  <!-- Layer 5: sparse, sharper filaments in the near field -->
+  <g fill="none" stroke-linecap="round" opacity=".46">
+    <path d="M-8 260 C40 226 70 282 112 300 S184 292 214 330" stroke="url(#portrait-blue)" stroke-width="1.8"/>
+    <path d="M230 58 C192 112 238 172 286 188 S342 218 388 204" stroke="url(#portrait-mint)" stroke-width="1.65"/>
+    <path d="M-8 690 C42 654 84 696 112 732 S174 784 218 758" stroke="url(#portrait-mint)" stroke-width="1.7"/>
+    <path d="M220 690 C270 646 310 680 340 722 S378 770 414 760" stroke="url(#portrait-blue)" stroke-width="1.6"/>
+    <path d="M70 958 C110 922 152 934 188 960 S266 992 306 970" stroke="url(#portrait-blue)" stroke-width="1.55"/>
+  </g>
+
+  <!-- Layer 6: sparse, small light points -->
+  <g fill="url(#portrait-node)" filter="url(#portrait-node-glow)" opacity=".7">
+    <circle cx="28" cy="202" r="11"/><circle cx="116" cy="218" r="12"/><circle cx="186" cy="248" r="9"/>
+    <circle cx="148" cy="278" r="10"/><circle cx="293" cy="496" r="12"/><circle cx="360" cy="544" r="10"/>
+    <circle cx="315" cy="568" r="10"/><circle cx="30" cy="804" r="11"/><circle cx="124" cy="810" r="12"/>
+    <circle cx="198" cy="842" r="9"/><circle cx="148" cy="874" r="10"/>
+  </g>
+  <g fill="#d9efff" opacity=".48">
+    <circle cx="28" cy="202" r="1.4"/><circle cx="116" cy="218" r="1.7"/><circle cx="186" cy="248" r="1.3"/>
+    <circle cx="148" cy="278" r="1.5"/><circle cx="293" cy="496" r="1.7"/><circle cx="360" cy="544" r="1.4"/>
+    <circle cx="315" cy="568" r="1.4"/><circle cx="30" cy="804" r="1.4"/><circle cx="124" cy="810" r="1.7"/>
+    <circle cx="198" cy="842" r="1.2"/><circle cx="148" cy="874" r="1.4"/>
+  </g>
+
+  <rect width="100%" height="100%" filter="url(#portrait-grain)" opacity=".1"/>
+</svg>
