@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="preview-shell" id="preview" data-theme="original">
+  <main class="preview-shell" id="preview" data-theme="dio4oss">
     <header class="preview-toolbar">
       <div class="toolbar-intro">
         <span class="preview-kicker">DESIGN SANDBOX · AK-01.1</span>
@@ -18,9 +18,9 @@
         <span class="toolbar-subtitle">Stejný obsah a konektom · čtyři vizuální interpretace</span>
       </div>
       <nav class="variant-switcher" aria-label="Vyberte vizuální směr">
-        <button class="variant-tab is-active" type="button" data-theme-choice="original" aria-pressed="true"><i></i><span>01 · Původní</span></button>
+        <button class="variant-tab" type="button" data-theme-choice="original" aria-pressed="false"><i></i><span>01 · Původní</span></button>
         <button class="variant-tab" type="button" data-theme-choice="qwen" aria-pressed="false"><i></i><span>02 · Qwen</span></button>
-        <button class="variant-tab" type="button" data-theme-choice="dio4oss" aria-pressed="false"><i></i><span>03 · DIO 4 OSS</span></button>
+        <button class="variant-tab is-active" type="button" data-theme-choice="dio4oss" aria-pressed="true"><i></i><span>03 · DIO 4 OSS</span></button>
         <button class="variant-tab" type="button" data-theme-choice="contrast" aria-pressed="false"><i></i><span>04 · Kontrast</span></button>
       </nav>
     </header>
@@ -66,50 +66,103 @@
 
         <div class="visual-field" id="connectome" aria-label="Světelná síť a šestibodový Semantic Connectome">
           <div class="field-caption"><span>SEMANTIC CONNECTOME</span><span class="caption-rule"></span><span>01 / 06</span></div>
-          <svg class="connectome-art" viewBox="0 0 720 620" role="img" aria-label="Světelný síťový model šesti propojených bodů">
+          <svg class="connectome-art" viewBox="0 0 720 620" role="img" aria-label="Prostorová nepravidelná síť a šestibodový dynamický Semantic Connectome">
             <defs>
-              <radialGradient id="sphereFill" cx="48%" cy="43%" r="65%"><stop offset="0" stop-color="var(--orb-core)" stop-opacity=".2"/><stop offset=".58" stop-color="var(--orb-mid)" stop-opacity=".11"/><stop offset="1" stop-color="var(--orb-edge)" stop-opacity=".02"/></radialGradient>
-              <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <filter id="pointGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <linearGradient id="netLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--net-blue)" stop-opacity=".08"/><stop offset=".48" stop-color="var(--net-light)" stop-opacity=".38"/><stop offset="1" stop-color="var(--net-green)" stop-opacity=".16"/></linearGradient>
+              <radialGradient id="sphereFill" cx="47%" cy="41%" r="67%"><stop offset="0" stop-color="var(--orb-core)" stop-opacity=".18"/><stop offset=".58" stop-color="var(--orb-mid)" stop-opacity=".10"/><stop offset="1" stop-color="var(--orb-edge)" stop-opacity=".015"/></radialGradient>
+              <linearGradient id="webStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--net-blue)" stop-opacity=".08"/><stop offset=".45" stop-color="var(--net-light)" stop-opacity=".55"/><stop offset="1" stop-color="var(--net-green)" stop-opacity=".16"/></linearGradient>
+              <radialGradient id="vertexAura"><stop offset="0" stop-color="var(--hex-active)" stop-opacity=".55"/><stop offset=".28" stop-color="var(--hex-active)" stop-opacity=".2"/><stop offset="1" stop-color="var(--hex-active)" stop-opacity="0"/></radialGradient>
+              <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="pointGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4.3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="depthBlur"><feGaussianBlur stdDeviation="2.6"/></filter>
             </defs>
-            <circle class="sphere-fill" cx="360" cy="300" r="242" fill="url(#sphereFill)"/>
-            <g class="sphere-contours" fill="none" stroke="url(#netLine)">
-              <ellipse cx="360" cy="300" rx="242" ry="242" stroke-width="1.1"/>
-              <ellipse cx="360" cy="300" rx="205" ry="242" stroke-width=".8"/>
-              <ellipse cx="360" cy="300" rx="142" ry="242" stroke-width=".8"/>
-              <ellipse cx="360" cy="300" rx="75" ry="242" stroke-width=".8"/>
-              <ellipse cx="360" cy="300" rx="242" ry="168" stroke-width=".8"/>
-              <ellipse cx="360" cy="300" rx="242" ry="91" stroke-width=".8"/>
-              <path d="M118 300 Q360 70 602 300 Q360 530 118 300Z" stroke-width=".9"/>
-              <path d="M165 160 Q360 300 555 440 M165 440 Q360 300 555 160" stroke-width=".8"/>
+
+            <!-- Organic spatial web: irregular triangulation, variable curvature and depth -->
+            <g class="space-web" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="web-depth-back" stroke="var(--outer-line)" filter="url(#depthBlur)">
+                <path d="M56 202 C104 119 177 82 245 101 C304 117 330 72 399 82 C472 92 516 137 586 130 C643 125 688 165 704 224"/>
+                <path d="M26 302 C91 247 145 221 211 242 C275 262 312 219 380 205 C446 192 493 230 550 246 C615 265 673 247 712 287"/>
+                <path d="M50 398 C112 352 160 330 223 347 C286 364 325 327 390 324 C467 321 500 367 561 385 C614 400 663 390 690 424"/>
+                <path d="M129 492 C175 441 229 422 282 436 C342 451 382 407 443 409 C502 411 539 451 593 470"/>
+                <path d="M145 83 C120 162 132 220 166 280 C199 338 206 406 180 510"/>
+                <path d="M256 49 C220 132 227 203 272 272 C309 330 326 404 305 543"/>
+                <path d="M386 37 C350 121 353 191 384 264 C413 330 438 402 431 536"/>
+                <path d="M513 71 C462 148 470 217 509 282 C546 346 570 414 579 506"/>
+                <path d="M636 118 C575 191 579 256 612 323 C638 376 657 422 650 478"/>
+              </g>
+              <g class="web-surface" stroke="url(#webStroke)">
+                <path d="M62 205 C116 145 167 113 228 126 C286 138 319 99 378 106 C443 113 490 147 548 147 C603 146 650 173 684 224" stroke-width="1.25"/>
+                <path d="M34 290 C92 238 145 207 204 225 C261 242 294 208 357 194 C424 178 467 218 526 235 C587 252 644 242 691 278" stroke-width="1.65"/>
+                <path d="M51 372 C106 340 153 312 209 331 C272 352 312 306 369 309 C430 311 475 342 529 361 C586 382 634 369 677 397" stroke-width="1.1"/>
+                <path d="M102 449 C152 407 203 390 252 409 C307 430 345 390 405 390 C462 389 505 420 554 443 C595 463 628 454 651 467" stroke-width="1.4"/>
+                <path d="M158 87 C135 153 147 215 185 275 C218 329 232 397 205 491" stroke-width="1.15"/>
+                <path d="M245 60 C216 137 232 205 269 265 C309 330 328 408 300 533" stroke-width="1.55"/>
+                <path d="M357 42 C333 112 348 188 378 254 C410 324 429 411 414 545" stroke-width="1.05"/>
+                <path d="M474 56 C442 137 463 209 498 273 C532 337 556 405 548 514" stroke-width="1.45"/>
+                <path d="M583 105 C533 171 544 245 574 307 C604 370 620 419 609 489" stroke-width="1.2"/>
+                <path d="M72 204 C156 215 202 262 269 265 C343 269 396 225 498 273 C556 300 603 306 691 278" stroke-width=".85" opacity=".8"/>
+                <path d="M34 290 C130 303 175 340 209 331 C287 314 319 359 369 309 C428 252 481 324 529 361 C577 396 622 413 677 397" stroke-width=".9" opacity=".78"/>
+                <path d="M102 449 C170 432 202 390 252 409 C321 437 350 473 414 545" stroke-width=".9" opacity=".72"/>
+                <path d="M158 87 C222 130 251 154 269 265 C288 350 365 378 405 390 C458 404 495 391 548 514" stroke-width=".8" opacity=".7"/>
+                <path d="M245 60 C324 113 337 161 378 254 C408 319 478 334 529 361 C570 383 588 433 609 489" stroke-width=".8" opacity=".7"/>
+                <path d="M474 56 C406 120 373 185 357 194 C310 221 315 282 369 309 C424 338 445 373 405 390" stroke-width=".95" opacity=".72"/>
+                <path d="M72 204 C90 260 75 332 51 372 M204 225 C218 277 201 303 209 331 M357 194 C343 232 353 265 369 309 M526 235 C514 277 527 326 529 361" stroke-width=".8" opacity=".65"/>
+              </g>
+              <g class="web-facets" fill="url(#sphereFill)" stroke="var(--outer-line)" stroke-width=".7">
+                <path d="M228 126 Q286 138 269 265 Q215 249 204 225Z"/>
+                <path d="M269 265 Q315 221 357 194 Q343 251 369 309Z"/>
+                <path d="M357 194 Q424 178 498 273 Q430 252 369 309Z"/>
+                <path d="M209 331 Q287 314 369 309 Q312 363 252 409Z"/>
+                <path d="M369 309 Q428 252 529 361 Q467 367 405 390Z"/>
+                <path d="M252 409 Q321 437 405 390 Q350 473 300 533Z"/>
+                <path d="M405 390 Q462 389 554 443 L548 514 Q473 450 414 545Z"/>
+              </g>
+              <g class="web-threads" stroke="var(--net-light)" opacity=".28">
+                <path d="M96 166 C170 193 207 179 267 198 C327 217 379 157 437 177 C505 200 550 175 626 211" stroke-width="2.1"/>
+                <path d="M72 337 C146 295 173 290 248 316 C322 341 389 277 456 305 C532 338 592 343 664 326" stroke-width="1.8"/>
+                <path d="M174 472 C225 445 253 449 314 463 C387 482 438 431 502 451 C546 464 577 488 620 478" stroke-width="1.6"/>
+              </g>
+              <g class="web-points" fill="var(--mesh-point)">
+                <circle cx="62" cy="205" r="2.4"/><circle cx="158" cy="87" r="2.1"/><circle cx="228" cy="126" r="3.1"/><circle cx="245" cy="60" r="1.8"/><circle cx="357" cy="42" r="2.8"/><circle cx="474" cy="56" r="2.2"/><circle cx="583" cy="105" r="2.7"/><circle cx="684" cy="224" r="2.2"/>
+                <circle cx="34" cy="290" r="2"/><circle cx="204" cy="225" r="2.6"/><circle cx="269" cy="265" r="3"/><circle cx="357" cy="194" r="2.2"/><circle cx="498" cy="273" r="3.2"/><circle cx="526" cy="235" r="2"/><circle cx="691" cy="278" r="2.4"/>
+                <circle cx="51" cy="372" r="2.3"/><circle cx="209" cy="331" r="2.8"/><circle cx="369" cy="309" r="3.3"/><circle cx="529" cy="361" r="2.6"/><circle cx="677" cy="397" r="2.2"/>
+                <circle cx="102" cy="449" r="2.1"/><circle cx="252" cy="409" r="3"/><circle cx="405" cy="390" r="2.4"/><circle cx="554" cy="443" r="2.8"/><circle cx="651" cy="467" r="2.1"/>
+                <circle cx="300" cy="533" r="2.2"/><circle cx="414" cy="545" r="2"/><circle cx="548" cy="514" r="2.4"/><circle cx="609" cy="489" r="1.9"/>
+              </g>
             </g>
-            <g class="outer-mesh" fill="none" stroke="var(--outer-line)" stroke-width="1">
-              <path d="M32 130 106 88 164 141 223 73 281 126 339 51 401 103 467 49 525 112 590 74 680 132"/>
-              <path d="M19 240 91 196 150 245 215 190 278 234 347 174 414 226 474 173 539 232 615 184 700 238"/>
-              <path d="M26 380 92 333 160 382 223 326 289 373 354 318 421 365 490 313 559 362 628 320 696 379"/>
-              <path d="M56 498 119 452 183 503 248 450 311 497 377 441 445 492 510 438 575 487 643 447"/>
-              <path d="M32 130 19 240 26 380 56 498 M106 88 91 196 92 333 119 452 M164 141 150 245 160 382 183 503 M223 73 215 190 223 326 248 450 M281 126 278 234 289 373 311 497 M339 51 347 174 354 318 377 441 M401 103 414 226 421 365 445 492 M467 49 474 173 490 313 510 438 M525 112 539 232 559 362 575 487 M590 74 615 184 628 320 643 447 M680 132 700 238 696 379"/>
+
+            <!-- A soft, imperfect spherical envelope gives the web volume -->
+            <g class="sphere-volume">
+              <path d="M130 307 C139 174 236 77 358 72 C485 72 590 168 598 299 C609 430 507 534 370 544 C234 551 126 444 130 307Z" fill="url(#sphereFill)" stroke="var(--outer-line)" stroke-width="1.1"/>
+              <path d="M166 300 C172 187 253 108 358 102 C463 97 551 180 561 293 C571 402 480 490 369 503 C260 512 165 414 166 300Z" fill="none" stroke="var(--net-light)" stroke-opacity=".15" stroke-width=".9"/>
+              <path d="M221 135 C188 235 194 365 251 467 M318 83 C285 225 294 382 330 532 M420 82 C389 219 406 405 432 527 M519 137 C471 235 493 368 548 454" fill="none" stroke="var(--net-blue)" stroke-opacity=".18" stroke-width="1"/>
+              <path d="M139 245 C269 197 436 196 586 247 M132 337 C270 296 442 301 595 347 M179 430 C284 402 421 412 532 452" fill="none" stroke="var(--net-green)" stroke-opacity=".14" stroke-width=".9"/>
             </g>
-            <g class="outer-points" fill="var(--mesh-point)">
-              <circle cx="32" cy="130" r="2"/><circle cx="106" cy="88" r="2.3"/><circle cx="164" cy="141" r="2"/><circle cx="223" cy="73" r="2.3"/><circle cx="281" cy="126" r="1.9"/><circle cx="339" cy="51" r="2.5"/><circle cx="401" cy="103" r="2"/><circle cx="467" cy="49" r="2.4"/><circle cx="525" cy="112" r="2"/><circle cx="590" cy="74" r="2.1"/><circle cx="680" cy="132" r="2.3"/>
-              <circle cx="19" cy="240" r="2"/><circle cx="91" cy="196" r="1.8"/><circle cx="150" cy="245" r="2.1"/><circle cx="215" cy="190" r="2"/><circle cx="278" cy="234" r="2.4"/><circle cx="347" cy="174" r="2"/><circle cx="414" cy="226" r="2.2"/><circle cx="474" cy="173" r="2"/><circle cx="539" cy="232" r="2.2"/><circle cx="615" cy="184" r="2"/><circle cx="700" cy="238" r="2"/>
-              <circle cx="26" cy="380" r="2"/><circle cx="92" cy="333" r="2.2"/><circle cx="160" cy="382" r="1.8"/><circle cx="223" cy="326" r="2.1"/><circle cx="289" cy="373" r="2"/><circle cx="354" cy="318" r="2.4"/><circle cx="421" cy="365" r="2"/><circle cx="490" cy="313" r="2.2"/><circle cx="559" cy="362" r="2"/><circle cx="628" cy="320" r="2.3"/><circle cx="696" cy="379" r="2"/>
-              <circle cx="56" cy="498" r="2"/><circle cx="119" cy="452" r="2.1"/><circle cx="183" cy="503" r="2"/><circle cx="248" cy="450" r="2.2"/><circle cx="311" cy="497" r="2"/><circle cx="377" cy="441" r="2.2"/><circle cx="445" cy="492" r="2"/><circle cx="510" cy="438" r="2.1"/><circle cx="575" cy="487" r="2"/><circle cx="643" cy="447" r="2.2"/>
-            </g>
-            <g class="connectome-halo" fill="none" stroke="var(--core-line)" stroke-width="1.3" filter="url(#softGlow)">
-              <path d="M360 145 499 238 446 405 274 405 221 238Z M360 145 360 292 499 238 M360 292 446 405 M360 292 274 405 M360 292 221 238Z"/>
-              <path d="M221 238 446 405 M499 238 274 405" opacity=".55"/>
-            </g>
-            <g class="connectome-lines" fill="none" stroke="var(--core-line)" stroke-width="1.5">
-              <path d="M360 145 499 238 446 405 274 405 221 238Z M360 145 360 292 499 238 M360 292 446 405 M360 292 274 405 M360 292 221 238"/>
-              <path d="M221 238 446 405 M499 238 274 405" opacity=".5"/>
-            </g>
-            <g class="connectome-points" filter="url(#pointGlow)" fill="var(--core-point)">
-              <circle cx="360" cy="145" r="4.2"/><circle cx="499" cy="238" r="4.2"/><circle cx="446" cy="405" r="4.2"/><circle cx="274" cy="405" r="4.2"/><circle cx="221" cy="238" r="4.2"/><circle cx="360" cy="292" r="5.1"/>
-            </g>
-            <g class="connectome-points-core" fill="var(--core-point-core)">
-              <circle cx="360" cy="145" r="1.6"/><circle cx="499" cy="238" r="1.6"/><circle cx="446" cy="405" r="1.6"/><circle cx="274" cy="405" r="1.6"/><circle cx="221" cy="238" r="1.6"/><circle cx="360" cy="292" r="2"/>
+
+            <!-- Six-dimensional connectome: one point is activated at a time -->
+            <g class="hexagon-network">
+              <path class="hexagon-halo" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="var(--hexagon-line)" stroke-width="7" filter="url(#softGlow)"/>
+              <path class="hexagon-outline" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="var(--hexagon-line)" stroke-width="1.65" stroke-linejoin="round"/>
+              <g class="hexagon-crosslinks" fill="none" stroke="var(--hexagon-line)" stroke-width=".9" opacity=".32">
+                <path d="M360 126 510 390 210 390 360 126"/>
+                <path d="M510 220 360 480 210 220 510 220"/>
+                <path d="M360 126 210 390 M510 220 210 390 M510 390 210 220 M360 480 360 126" opacity=".55"/>
+              </g>
+              <g class="hexagon-active-edge" fill="none" stroke="var(--hexagon-active)" stroke-width="2.4" stroke-linecap="round" opacity=".0">
+                <path data-edge="0" d="M360 126 510 220"/>
+                <path data-edge="1" d="M510 220 510 390"/>
+                <path data-edge="2" d="M510 390 360 480"/>
+                <path data-edge="3" d="M360 480 210 390"/>
+                <path data-edge="4" d="M210 390 210 220"/>
+                <path data-edge="5" d="M210 220 360 126"/>
+              </g>
+              <g class="hexagon-vertices">
+                <g class="hex-vertex is-active" data-vertex="0" role="button" tabindex="0" aria-label="Entity — aktivní vrchol"><circle class="vertex-aura" cx="360" cy="126" r="34"/><circle class="vertex-pulse" cx="360" cy="126" r="15"/><circle class="vertex-halo" cx="360" cy="126" r="7.5"/><circle class="vertex-core" cx="360" cy="126" r="3.1"/></g>
+                <g class="hex-vertex" data-vertex="1" role="button" tabindex="0" aria-label="Representation"><circle class="vertex-aura" cx="510" cy="220" r="34"/><circle class="vertex-pulse" cx="510" cy="220" r="15"/><circle class="vertex-halo" cx="510" cy="220" r="7.5"/><circle class="vertex-core" cx="510" cy="220" r="3.1"/></g>
+                <g class="hex-vertex" data-vertex="2" role="button" tabindex="0" aria-label="Interpretation"><circle class="vertex-aura" cx="510" cy="390" r="34"/><circle class="vertex-pulse" cx="510" cy="390" r="15"/><circle class="vertex-halo" cx="510" cy="390" r="7.5"/><circle class="vertex-core" cx="510" cy="390" r="3.1"/></g>
+                <g class="hex-vertex" data-vertex="3" role="button" tabindex="0" aria-label="Trust"><circle class="vertex-aura" cx="360" cy="480" r="34"/><circle class="vertex-pulse" cx="360" cy="480" r="15"/><circle class="vertex-halo" cx="360" cy="480" r="7.5"/><circle class="vertex-core" cx="360" cy="480" r="3.1"/></g>
+                <g class="hex-vertex" data-vertex="4" role="button" tabindex="0" aria-label="Relationship"><circle class="vertex-aura" cx="210" cy="390" r="34"/><circle class="vertex-pulse" cx="210" cy="390" r="15"/><circle class="vertex-halo" cx="210" cy="390" r="7.5"/><circle class="vertex-core" cx="210" cy="390" r="3.1"/></g>
+                <g class="hex-vertex" data-vertex="5" role="button" tabindex="0" aria-label="Reconstruction"><circle class="vertex-aura" cx="210" cy="220" r="34"/><circle class="vertex-pulse" cx="210" cy="220" r="15"/><circle class="vertex-halo" cx="210" cy="220" r="7.5"/><circle class="vertex-core" cx="210" cy="220" r="3.1"/></g>
+              </g>
             </g>
           </svg>
         </div>
