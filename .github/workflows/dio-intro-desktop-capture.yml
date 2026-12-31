@@ -110,7 +110,7 @@ jobs:
                 loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css')),
                 loadedVersionedScript: [...document.scripts].some(s => s.src?.includes('preview.v03.js')),
                 versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network.v03.svg'),
-                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring,.visual-field:before,.visual-field:after').length,
+                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring').length,
                 legacyMeshCount: document.querySelectorAll('.space-web').length,
                 connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
                 connectomeNodeFills: nodes
@@ -140,7 +140,7 @@ jobs:
                 loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css')),
                 loadedVersionedScript: [...document.scripts].some(s => s.src?.includes('preview.v03.js')),
                 versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network.v03.svg'),
-                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring,.visual-field:before,.visual-field:after').length,
+                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring').length,
                 legacyMeshCount: document.querySelectorAll('.space-web').length,
                 connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
                 connectomeNodeFills: nodes
