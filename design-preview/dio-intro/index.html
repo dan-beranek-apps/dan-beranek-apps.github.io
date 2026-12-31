@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#071326">
+  <title>DIO Intro — vizuální směry 0.1</title>
+  <meta name="description" content="Neveřejný návrhový sandbox čtyř vizuálních směrů DIO Intro. Není součástí produkční aplikace.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="preview-shell" id="preview" data-theme="original">
+    <header class="preview-toolbar">
+      <div class="toolbar-intro">
+        <span class="preview-kicker">DESIGN SANDBOX · AK-01.1</span>
+        <strong>Vizuální směry DIO Intro</strong>
+        <span class="toolbar-subtitle">Stejný obsah a konektom · čtyři vizuální interpretace</span>
+      </div>
+      <nav class="variant-switcher" aria-label="Vyberte vizuální směr">
+        <button class="variant-tab is-active" type="button" data-theme-choice="original" aria-pressed="true"><i></i><span>01 · Původní</span></button>
+        <button class="variant-tab" type="button" data-theme-choice="qwen" aria-pressed="false"><i></i><span>02 · Qwen</span></button>
+        <button class="variant-tab" type="button" data-theme-choice="dio4oss" aria-pressed="false"><i></i><span>03 · DIO 4 OSS</span></button>
+        <button class="variant-tab" type="button" data-theme-choice="contrast" aria-pressed="false"><i></i><span>04 · Kontrast</span></button>
+      </nav>
+    </header>
+
+    <section class="site-stage" aria-label="Náhled hlavní stránky DIO Intro">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+      <div class="ambient ambient-bottom"></div>
+      <div class="orb-ring ring-one"></div>
+      <div class="orb-ring ring-two"></div>
+      <div class="orb-ring ring-three"></div>
+
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="DIO Intro — návrh">
+          <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="DIO/ODI">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M20 7 33 16 28 31 12 31 7 16Z M20 7 20 20 33 16 M20 20 28 31 M20 20 12 31 M20 20 7 16" />
+            </g>
+            <g fill="currentColor"><circle cx="20" cy="7" r="2.5"/><circle cx="33" cy="16" r="2.5"/><circle cx="28" cy="31" r="2.5"/><circle cx="12" cy="31" r="2.5"/><circle cx="7" cy="16" r="2.5"/><circle cx="20" cy="20" r="2.5"/></g>
+          </svg>
+          <span class="brand-name"><b>DIO</b> Intro</span>
+        </a>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+          <a href="#princip">Princip</a>
+          <a href="#connectome">Šest dimenzí</a>
+          <a href="#metodologie">Metodologie</a>
+          <a href="#zdroje">Zdroje</a>
+        </nav>
+        <div class="header-tools"><span class="language active">CZ</span><span class="lang-divider">/</span><span class="language">EN</span></div>
+      </header>
+
+      <div class="hero-content" id="princip">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> DIGITAL IDENTITY OPTIMIZATION</p>
+          <h1>Jakou <em>digitální identitu</em> z vás rekonstruuje digitální svět?</h1>
+          <p class="lead">Lidé i digitální systémy skládají obraz entity z dostupných reprezentací, jejich významu a vzájemných vztahů. DIO pomáhá porozumět tomu, co tuto rekonstrukci ovlivňuje.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connectome">Prozkoumat principy <span class="arrow">↗</span></a>
+            <a class="button button-secondary" href="#metodologie">Jak DIO funguje?</a>
+          </div>
+          <div class="hero-footnote"><span class="footnote-mark"></span><span>Jedna entita · více reprezentací · různé rekonstrukce</span></div>
+        </div>
+
+        <div class="visual-field" id="connectome" aria-label="Světelná síť a šestibodový Semantic Connectome">
+          <div class="field-caption"><span>SEMANTIC CONNECTOME</span><span class="caption-rule"></span><span>01 / 06</span></div>
+          <svg class="connectome-art" viewBox="0 0 720 620" role="img" aria-label="Světelný síťový model šesti propojených bodů">
+            <defs>
+              <radialGradient id="sphereFill" cx="48%" cy="43%" r="65%"><stop offset="0" stop-color="var(--orb-core)" stop-opacity=".2"/><stop offset=".58" stop-color="var(--orb-mid)" stop-opacity=".11"/><stop offset="1" stop-color="var(--orb-edge)" stop-opacity=".02"/></radialGradient>
+              <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="pointGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="netLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--net-blue)" stop-opacity=".08"/><stop offset=".48" stop-color="var(--net-light)" stop-opacity=".38"/><stop offset="1" stop-color="var(--net-green)" stop-opacity=".16"/></linearGradient>
+            </defs>
+            <circle class="sphere-fill" cx="360" cy="300" r="242" fill="url(#sphereFill)"/>
+            <g class="sphere-contours" fill="none" stroke="url(#netLine)">
+              <ellipse cx="360" cy="300" rx="242" ry="242" stroke-width="1.1"/>
+              <ellipse cx="360" cy="300" rx="205" ry="242" stroke-width=".8"/>
+              <ellipse cx="360" cy="300" rx="142" ry="242" stroke-width=".8"/>
+              <ellipse cx="360" cy="300" rx="75" ry="242" stroke-width=".8"/>
+              <ellipse cx="360" cy="300" rx="242" ry="168" stroke-width=".8"/>
+              <ellipse cx="360" cy="300" rx="242" ry="91" stroke-width=".8"/>
+              <path d="M118 300 Q360 70 602 300 Q360 530 118 300Z" stroke-width=".9"/>
+              <path d="M165 160 Q360 300 555 440 M165 440 Q360 300 555 160" stroke-width=".8"/>
+            </g>
+            <g class="outer-mesh" fill="none" stroke="var(--outer-line)" stroke-width="1">
+              <path d="M32 130 106 88 164 141 223 73 281 126 339 51 401 103 467 49 525 112 590 74 680 132"/>
+              <path d="M19 240 91 196 150 245 215 190 278 234 347 174 414 226 474 173 539 232 615 184 700 238"/>
+              <path d="M26 380 92 333 160 382 223 326 289 373 354 318 421 365 490 313 559 362 628 320 696 379"/>
+              <path d="M56 498 119 452 183 503 248 450 311 497 377 441 445 492 510 438 575 487 643 447"/>
+              <path d="M32 130 19 240 26 380 56 498 M106 88 91 196 92 333 119 452 M164 141 150 245 160 382 183 503 M223 73 215 190 223 326 248 450 M281 126 278 234 289 373 311 497 M339 51 347 174 354 318 377 441 M401 103 414 226 421 365 445 492 M467 49 474 173 490 313 510 438 M525 112 539 232 559 362 575 487 M590 74 615 184 628 320 643 447 M680 132 700 238 696 379"/>
+            </g>
+            <g class="outer-points" fill="var(--mesh-point)">
+              <circle cx="32" cy="130" r="2"/><circle cx="106" cy="88" r="2.3"/><circle cx="164" cy="141" r="2"/><circle cx="223" cy="73" r="2.3"/><circle cx="281" cy="126" r="1.9"/><circle cx="339" cy="51" r="2.5"/><circle cx="401" cy="103" r="2"/><circle cx="467" cy="49" r="2.4"/><circle cx="525" cy="112" r="2"/><circle cx="590" cy="74" r="2.1"/><circle cx="680" cy="132" r="2.3"/>
+              <circle cx="19" cy="240" r="2"/><circle cx="91" cy="196" r="1.8"/><circle cx="150" cy="245" r="2.1"/><circle cx="215" cy="190" r="2"/><circle cx="278" cy="234" r="2.4"/><circle cx="347" cy="174" r="2"/><circle cx="414" cy="226" r="2.2"/><circle cx="474" cy="173" r="2"/><circle cx="539" cy="232" r="2.2"/><circle cx="615" cy="184" r="2"/><circle cx="700" cy="238" r="2"/>
+              <circle cx="26" cy="380" r="2"/><circle cx="92" cy="333" r="2.2"/><circle cx="160" cy="382" r="1.8"/><circle cx="223" cy="326" r="2.1"/><circle cx="289" cy="373" r="2"/><circle cx="354" cy="318" r="2.4"/><circle cx="421" cy="365" r="2"/><circle cx="490" cy="313" r="2.2"/><circle cx="559" cy="362" r="2"/><circle cx="628" cy="320" r="2.3"/><circle cx="696" cy="379" r="2"/>
+              <circle cx="56" cy="498" r="2"/><circle cx="119" cy="452" r="2.1"/><circle cx="183" cy="503" r="2"/><circle cx="248" cy="450" r="2.2"/><circle cx="311" cy="497" r="2"/><circle cx="377" cy="441" r="2.2"/><circle cx="445" cy="492" r="2"/><circle cx="510" cy="438" r="2.1"/><circle cx="575" cy="487" r="2"/><circle cx="643" cy="447" r="2.2"/>
+            </g>
+            <g class="connectome-halo" fill="none" stroke="var(--core-line)" stroke-width="1.3" filter="url(#softGlow)">
+              <path d="M360 145 499 238 446 405 274 405 221 238Z M360 145 360 292 499 238 M360 292 446 405 M360 292 274 405 M360 292 221 238Z"/>
+              <path d="M221 238 446 405 M499 238 274 405" opacity=".55"/>
+            </g>
+            <g class="connectome-lines" fill="none" stroke="var(--core-line)" stroke-width="1.5">
+              <path d="M360 145 499 238 446 405 274 405 221 238Z M360 145 360 292 499 238 M360 292 446 405 M360 292 274 405 M360 292 221 238"/>
+              <path d="M221 238 446 405 M499 238 274 405" opacity=".5"/>
+            </g>
+            <g class="connectome-points" filter="url(#pointGlow)" fill="var(--core-point)">
+              <circle cx="360" cy="145" r="4.2"/><circle cx="499" cy="238" r="4.2"/><circle cx="446" cy="405" r="4.2"/><circle cx="274" cy="405" r="4.2"/><circle cx="221" cy="238" r="4.2"/><circle cx="360" cy="292" r="5.1"/>
+            </g>
+            <g class="connectome-points-core" fill="var(--core-point-core)">
+              <circle cx="360" cy="145" r="1.6"/><circle cx="499" cy="238" r="1.6"/><circle cx="446" cy="405" r="1.6"/><circle cx="274" cy="405" r="1.6"/><circle cx="221" cy="238" r="1.6"/><circle cx="360" cy="292" r="2"/>
+            </g>
+          </svg>
+          <div class="visual-annotation annotation-top"><span class="annotation-dot"></span>ENTITY · REPRESENTATION</div>
+          <div class="visual-annotation annotation-bottom"><span class="annotation-dot"></span>INTERPRETATION · TRUST · RELATIONSHIP · RECONSTRUCTION</div>
+          <div class="visual-orbit-label">IDENTITY<br>RECONSTRUCTION</div>
+        </div>
+      </div>
+
+      <footer class="stage-footer">
+        <span>01 — Digitální identita jako vztahový systém</span>
+        <span class="footer-center"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Conceptual preview · not product UI</span>
+      </footer>
+    </section>
+
+    <section class="direction-note" aria-live="polite">
+      <div><span class="note-label">AKTUÁLNÍ SMĚR</span><h2 id="direction-title">01 · Luminous Connectome</h2><p id="direction-copy">Původní návrh: hluboká modř, kontrolovaný zelený přesah a prostorová světelná síť. Zelená tvoří přibližně pětinu barevné atmosféry; body konektomu zůstávají světelné a jednotné.</p></div>
+      <div class="palette" aria-label="Barevná paleta"><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+    <p class="sandbox-disclaimer">Toto je pouze vizuální návrh above the fold. Texty, navigace a ovládací prvky jsou maketa; nejde o produkční aplikaci ani schválený design system.</p>
+  </main>
+  <script src="preview.js" defer></script>
+</body>
+</html>
