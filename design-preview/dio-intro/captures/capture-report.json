@@ -1,40 +1,161 @@
 {
-  "title": "DIO Intro — vizuální směry 0.2",
-  "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=1798753808911",
-  "viewport": {
-    "width": 1600,
-    "height": 1100
-  },
-  "theme": "dio4oss",
-  "stylesheets": [
-    "https://apps.danielberanek.cz/design-preview/dio-intro/styles.css"
-  ],
-  "stageBackgroundImage": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg\")",
-  "networkLayers": {
-    "ambientSvg": [
-      "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg\")"
+  "capturedAt": "2026-12-31T22:05:09.166Z",
+  "source": "Public GitHub Pages preview rendered in a clean Playwright Chromium session",
+  "desktop": {
+    "title": "DIO Intro — vizuální směry 0.3",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754701680",
+    "viewport": {
+      "width": 1600,
+      "height": 1100
+    },
+    "activeTheme": "dio4oss",
+    "stylesheets": [
+      "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-layered"
     ],
-    "oldSpaceWebDisplay": "block",
-    "sphereVolumeDisplay": "block",
-    "vertexCount": 6
+    "stageBackground": "linear-gradient(115deg, rgba(5, 12, 24, 0.34), rgba(8, 20, 35, 0.14) 54%, rgba(4, 21, 24, 0.17))",
+    "backgroundNetwork": {
+      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-layered\")",
+      "opacity": "0.9"
+    },
+    "loadedVersionedStylesheet": true,
+    "loadedVersionedScript": true,
+    "versionedNetworkAsset": true,
+    "legacySphereCount": 0,
+    "legacyMeshCount": 0,
+    "connectomeVertexCount": 6,
+    "connectomeNodeFills": [
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      }
+    ]
   },
-  "capturedAt": "2026-12-31T21:50:16.316Z",
+  "mobile": {
+    "title": "DIO Intro — vizuální směry 0.3",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754706315",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentWidth": 390,
+    "documentHeight": 1336,
+    "hasHorizontalOverflow": false,
+    "stageWidth": 370,
+    "backgroundNetwork": {
+      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-layered\")",
+      "opacity": "0.9"
+    },
+    "loadedVersionedStylesheet": true,
+    "loadedVersionedScript": true,
+    "versionedNetworkAsset": true,
+    "legacySphereCount": 0,
+    "legacyMeshCount": 0,
+    "connectomeVertexCount": 6,
+    "connectomeNodeFills": [
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      },
+      {
+        "fillAttribute": "#eaf5ff",
+        "computedFill": "rgb(234, 245, 255)"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "theme": "dio4oss",
+      "path": "design-preview/dio-intro/captures/desktop-1600x1100-03-dio4oss.png"
+    },
+    {
+      "theme": "contrast",
+      "path": "design-preview/dio-intro/captures/desktop-1600x1100-04-contrast.png"
+    },
+    {
+      "theme": "dio4oss",
+      "path": "design-preview/dio-intro/captures/mobile-390x844-03-dio4oss.png"
+    },
+    {
+      "theme": "contrast",
+      "path": "design-preview/dio-intro/captures/mobile-390x844-04-contrast.png"
+    }
+  ],
   "failures": [],
   "responses": [
     {
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=1798753808911",
+      "viewport": "desktop-1600x1100",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754701680",
       "status": 200
     },
     {
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.js",
+      "viewport": "desktop-1600x1100",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-layered",
       "status": 200
     },
     {
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.css",
+      "viewport": "desktop-1600x1100",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-layered",
       "status": 200
     },
     {
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.svg",
+      "viewport": "desktop-1600x1100",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
+      "status": 200
+    },
+    {
+      "viewport": "mobile-390x844",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754706315",
+      "status": 200
+    },
+    {
+      "viewport": "mobile-390x844",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
+      "status": 200
+    },
+    {
+      "viewport": "mobile-390x844",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-layered",
+      "status": 200
+    },
+    {
+      "viewport": "mobile-390x844",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-layered",
       "status": 200
     }
   ]
