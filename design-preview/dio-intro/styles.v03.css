@@ -64,7 +64,7 @@ button{font:inherit}
 }
 .site-stage::after{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:url("ambient-network.v03.svg?v=03-layered");
+  background-image:url("ambient-network.v03.svg?v=03-portrait");
   background-position:center center;background-size:100% 100%;background-repeat:no-repeat;
   opacity:.92;mix-blend-mode:screen;
 }
@@ -257,7 +257,7 @@ h1 em{color:var(--title-accent);font-style:normal;text-shadow:0 0 30px color-mix
   .palette span{width:13px;height:13px}
   .sandbox-disclaimer{text-align:left;font-size:8px}
   .ambient{filter:blur(54px);opacity:.48}
-  .site-stage::after{background-image:url("ambient-network-mobile.v03.svg?v=03-layered");background-size:100% 100%;opacity:.94}
+  .site-stage::after{background-image:url("ambient-network-mobile.v03.svg?v=03-portrait");background-size:100% 100%;opacity:.94}
 }
 @media (max-width:400px){
   .header-tools{font-size:9px}
