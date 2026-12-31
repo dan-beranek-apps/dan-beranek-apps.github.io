@@ -1,4 +1,4 @@
-name: DIO Intro desktop screenshots
+name: DIO Intro visual capture
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dio-intro-desktop-capture
+  group: dio-intro-visual-capture
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Capture the deployed desktop preview
+      - name: Capture desktop and mobile layouts from the deployed preview
         env:
           PREVIEW_URL: https://apps.danielberanek.cz/design-preview/dio-intro/
         run: |
@@ -45,74 +45,116 @@ jobs:
           node <<'NODE'
           const { chromium } = require('playwright');
           const fs = require('node:fs');
+
           (async () => {
             const browser = await chromium.launch({ headless: true });
-            const page = await browser.newPage({
-              viewport: { width: 1600, height: 1100 },
-              deviceScaleFactor: 1
-            });
             const failures = [];
             const responses = [];
-            page.on('requestfailed', r => failures.push({
-              url: r.url(), error: r.failure()?.errorText || 'request failed'
-            }));
-            page.on('response', r => {
-              if (r.url().includes('dio-intro') || r.url().endsWith('.svg')) {
-                responses.push({ url: r.url(), status: r.status() });
-              }
-              if (r.status() >= 400) failures.push({ url: r.url(), status: r.status() });
-            });
-            const url = process.env.PREVIEW_URL + '?capture=' + Date.now();
-            await page.goto(url, { waitUntil: 'networkidle', timeout: 90000 });
-            await page.waitForSelector('#preview', { timeout: 30000 });
-            await page.waitForTimeout(1000);
-
-            const report = await page.evaluate(() => ({
-              title: document.title,
-              url: location.href,
-              viewport: { width: innerWidth, height: innerHeight },
-              theme: document.querySelector('#preview')?.dataset.theme,
-              stylesheets: [...document.styleSheets].map(s => s.href),
-              stageBackgroundImage: getComputedStyle(
-                document.querySelector('.site-stage'), '::after'
-              ).backgroundImage,
-              networkLayers: {
-                ambientSvg: [...document.querySelectorAll('.site-stage')].map(el =>
-                  getComputedStyle(el, '::after').backgroundImage
-                ),
-                oldSpaceWebDisplay: getComputedStyle(
-                  document.querySelector('.space-web') || document.body
-                ).display,
-                sphereVolumeDisplay: getComputedStyle(
-                  document.querySelector('.sphere-volume') || document.body
-                ).display,
-                vertexCount: document.querySelectorAll('.hex-vertex').length
-              }
-            }));
-
             const variants = [
-              ['original', '01-original'],
-              ['qwen', '02-qwen'],
               ['dio4oss', '03-dio4oss'],
               ['contrast', '04-contrast']
             ];
-            for (const [theme, file] of variants) {
-              const tab = page.locator('[data-theme-choice="' + theme + '"]');
-              if (await tab.count()) await tab.click();
-              await page.waitForTimeout(450);
-              await page.screenshot({
-                path: 'design-preview/dio-intro/captures/desktop-1600x1100-' + file + '.png',
-                fullPage: true,
-                animations: 'disabled'
+
+            async function makePage(viewport, label) {
+              const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+              page.on('requestfailed', r => failures.push({
+                viewport: label, url: r.url(),
+                error: r.failure()?.errorText || 'request failed'
+              }));
+              page.on('response', r => {
+                if (r.url().includes('dio-intro') || r.url().endsWith('.svg')) {
+                  responses.push({ viewport: label, url: r.url(), status: r.status() });
+                }
+                if (r.status() >= 400) failures.push({
+                  viewport: label, url: r.url(), status: r.status()
+                });
               });
+              const url = process.env.PREVIEW_URL + '?capture=v03-' + Date.now();
+              await page.goto(url, { waitUntil: 'networkidle', timeout: 90000 });
+              await page.waitForSelector('#preview', { timeout: 30000 });
+              await page.waitForTimeout(600);
+              return page;
             }
-            report.capturedAt = new Date().toISOString();
-            report.failures = failures;
-            report.responses = responses;
+
+            async function captureSet(page, viewportLabel, prefix) {
+              const shots = [];
+              for (const [theme, suffix] of variants) {
+                await page.locator('[data-theme-choice="' + theme + '"]').click();
+                await page.waitForTimeout(250);
+                const path = 'design-preview/dio-intro/captures/' + prefix + '-' + suffix + '.png';
+                await page.screenshot({ path, fullPage: true, animations: 'disabled' });
+                shots.push({ theme, path });
+              }
+              return shots;
+            }
+
+            const desktop = await makePage({ width: 1600, height: 1100 }, 'desktop-1600x1100');
+            const desktopReport = await desktop.evaluate(() => {
+              const stage = document.querySelector('.site-stage');
+              const css = [...document.styleSheets].map(s => s.href);
+              const nodes = [...document.querySelectorAll('.vertex-halo')].map(node => ({
+                fillAttribute: node.getAttribute('fill'),
+                computedFill: getComputedStyle(node).fill
+              }));
+              return {
+                title: document.title,
+                url: location.href,
+                viewport: { width: innerWidth, height: innerHeight },
+                activeTheme: document.querySelector('#preview')?.dataset.theme,
+                stylesheets: css,
+                stageBackground: getComputedStyle(stage).backgroundImage,
+                backgroundNetwork: {
+                  image: getComputedStyle(stage, '::after').backgroundImage,
+                  opacity: getComputedStyle(stage, '::after').opacity
+                },
+                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring,.visual-field:before,.visual-field:after').length,
+                legacyMeshCount: document.querySelectorAll('.space-web').length,
+                connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
+                connectomeNodeFills: nodes
+              };
+            });
+            const desktopShots = await captureSet(desktop, 'desktop-1600x1100', 'desktop-1600x1100');
+
+            const mobile = await makePage({ width: 390, height: 844 }, 'mobile-390x844');
+            const mobileReport = await mobile.evaluate(() => {
+              const stage = document.querySelector('.site-stage');
+              const nodes = [...document.querySelectorAll('.vertex-halo')].map(node => ({
+                fillAttribute: node.getAttribute('fill'),
+                computedFill: getComputedStyle(node).fill
+              }));
+              return {
+                title: document.title,
+                url: location.href,
+                viewport: { width: innerWidth, height: innerHeight },
+                documentWidth: document.documentElement.scrollWidth,
+                documentHeight: document.documentElement.scrollHeight,
+                stageWidth: Math.round(stage.getBoundingClientRect().width),
+                backgroundNetwork: {
+                  image: getComputedStyle(stage, '::after').backgroundImage,
+                  opacity: getComputedStyle(stage, '::after').opacity
+                },
+                legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring,.visual-field:before,.visual-field:after').length,
+                legacyMeshCount: document.querySelectorAll('.space-web').length,
+                connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
+                connectomeNodeFills: nodes
+              };
+            });
+            const mobileShots = await captureSet(mobile, 'mobile-390x844', 'mobile-390x844');
+
+            const report = {
+              capturedAt: new Date().toISOString(),
+              source: 'Public GitHub Pages preview rendered in a clean Playwright Chromium session',
+              desktop: desktopReport,
+              mobile: mobileReport,
+              screenshots: [...desktopShots, ...mobileShots],
+              failures,
+              responses
+            };
             fs.writeFileSync(
               'design-preview/dio-intro/captures/capture-report.json',
-              JSON.stringify(report, null, 2) + '\n'
+              JSON.stringify(report, null, 2) + '\\n'
             );
+
             await browser.close();
             if (failures.length) {
               console.error('Browser capture recorded network failures:', failures);
@@ -123,8 +165,11 @@ jobs:
           });
           NODE
 
-      - name: Commit screenshots to the repository
+      - name: Remove retired direction captures and commit current screenshots
         run: |
+          git rm -f \
+            design-preview/dio-intro/captures/desktop-1600x1100-01-original.png \
+            design-preview/dio-intro/captures/desktop-1600x1100-02-qwen.png || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add design-preview/dio-intro/captures/
@@ -132,5 +177,5 @@ jobs:
             echo "No screenshot changes to commit."
             exit 0
           fi
-          git commit -m "Add DIO Intro desktop preview screenshots"
+          git commit -m "Refresh DIO Intro desktop and mobile screenshots"
           git push origin HEAD:main
