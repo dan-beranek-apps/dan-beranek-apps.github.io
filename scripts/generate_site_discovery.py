@@ -250,22 +250,22 @@ def render_outputs(source: dict) -> dict[Path, str]:
     for url in urls:
         if url == SITE_URL:
             url_blocks.append(
-                "  <url>\\n"
-                f"    <loc>{escape(url)}</loc>\\n"
-                f"    <lastmod>{lastmod}</lastmod>\\n"
-                "  </url>\\n"
+                "  <url>\n"
+                f"    <loc>{escape(url)}</loc>\n"
+                f"    <lastmod>{lastmod}</lastmod>\n"
+                "  </url>\n"
             )
         else:
             url_blocks.append(
-                "  <url>\\n"
-                f"    <loc>{escape(url)}</loc>\\n"
-                "  </url>\\n"
+                "  <url>\n"
+                f"    <loc>{escape(url)}</loc>\n"
+                "  </url>\n"
             )
     sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(url_blocks)
-        + "</urlset>\\n"
+        + "</urlset>\n"
     )
     return {
         SITEMAP: sitemap,
