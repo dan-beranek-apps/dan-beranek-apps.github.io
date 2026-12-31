@@ -11,11 +11,11 @@
   const descriptions = {
     dio4oss: {
       title: '03 · DIO 4 OSS palette',
-      copy: 'Navy, blue and controlled green. The background combines several depth layers: diffuse light, organic filaments, irregular local connections and sparse luminous points. No enclosing sphere or regular grid.'
+      copy: 'Hluboká navy, modrá a kontrolovaná zelená. Pozadí kombinuje několik hloubkových vrstev: rozptýlené světlo, organická vlákna, nepravidelné lokální vazby a jemné světelné body. Bez uzavřené sféry a pravidelné mřížky.'
     },
     contrast: {
       title: '04 · High-contrast current',
-      copy: 'Ink-dark foundation, stronger blue focus and green as a deliberate light source. It preserves the same layered organic network grammar as direction 03, with greater contrast and more defined light.'
+      copy: 'Téměř inkoustový základ, výraznější modrý fokus a zelená jako řízený světelný zdroj. Zachovává stejnou vícevrstvou organickou síť jako směr 03, jen s vyšším kontrastem a zřetelnějšími světelnými akcenty.'
     }
   };
 
