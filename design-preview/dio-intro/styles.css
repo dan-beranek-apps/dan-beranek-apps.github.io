@@ -185,3 +185,38 @@ h1 em{color:var(--title-accent);font-style:normal;text-shadow:0 0 30px color-mix
   0%,100%{opacity:.045;transform:translate3d(0,0,0) scale(1)}
   50%{opacity:.07;transform:translate3d(.35px,-.25px,0) scale(1.0005)}
 }
+
+
+/* 0.2 — the network is part of the full-page atmosphere, not a separate form. */
+.site-stage:after{
+  z-index:-2 !important;
+  opacity:.22 !important;
+  background-image:url("ambient-network.svg") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  mix-blend-mode:screen;
+  filter:blur(.24px);
+}
+.preview-shell[data-theme="qwen"] .site-stage:after{opacity:.18 !important;filter:blur(.35px) saturate(.65)}
+.preview-shell[data-theme="dio4oss"] .site-stage:after{opacity:.22 !important}
+.preview-shell[data-theme="contrast"] .site-stage:after{opacity:.26 !important}
+.orb-ring{display:none !important}
+.visual-field:before,.visual-field:after{display:none !important}
+.space-web,.sphere-volume{display:none !important}
+.connectome-art{
+  position:relative;
+  z-index:1;
+  width:min(100%,600px);
+  filter:drop-shadow(0 0 16px rgba(86,154,224,.055)) !important;
+  transform:translate(1%,1%);
+}
+.hexagon-halo{opacity:.12 !important;stroke-width:4 !important}
+.hexagon-crosslinks{opacity:.12 !important}
+.hexagon-outline{stroke-width:1.55}
+.hex-vertex.is-active .vertex-halo{
+  filter:drop-shadow(0 0 6px var(--hexagon-active)) drop-shadow(0 0 12px var(--hexagon-active));
+}
+@media (max-width:760px){
+  .connectome-art{width:min(100%,490px)}
+}

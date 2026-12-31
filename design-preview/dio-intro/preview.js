@@ -9,11 +9,11 @@
   const descriptions = {
     original: {
       title: '01 · Luminous Connectome',
-      copy: 'Původní návrh: hluboká modř, kontrolovaný zelený přesah a prostorová světelná síť. Zelená tvoří přibližně pětinu barevné atmosféry; body konektomu zůstávají světelné a jednotné.'
+      copy: 'Původní návrh: hluboká modř, kontrolovaný zelený přesah a jemná síťová textura rozptýlená do celé plochy pozadí. Connectome zůstává jedinou záměrně čitelnou sítí.'
     },
     qwen: {
       title: '02 · Graphite / Petrol',
-      copy: 'Interpretace Qwen reference: grafitový základ, tlumená petrolejová a chladná mint. Výraz stojí na jemném kontrastu teplého světlého textu vůči tmavému prostoru, nikoli na množství barevných prvků.'
+      copy: 'Interpretace Qwen reference: grafitový základ, tlumená petrolejová a chladná mint. Atmosférická síť je součástí pozadí, nikoli samostatnou grafikou; výraz stojí na jemném kontrastu a světle.'
     },
     dio4oss: {
       title: '03 · DIO 4 OSS palette',
@@ -21,7 +21,7 @@
     },
     contrast: {
       title: '04 · High-contrast current',
-      copy: 'Vlastní směr: téměř inkoustové pozadí, výraznější modrý fokus, zelená jako řízený světelný zdroj a ostřejší hrany. Nestřídmost vzniká intenzitou světla, hloubkou a kontrastem, ne počtem barev.'
+      copy: 'Vlastní směr: téměř inkoustové pozadí, výraznější modrý fokus a zelená jako řízený světelný zdroj. Nepravidelná síť zůstává rozptýlenou texturou pozadí; samostatnou geometrii tvoří jen Connectome.'
     }
   };
   function selectTheme(theme) {
