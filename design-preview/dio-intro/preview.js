@@ -3,6 +3,9 @@
   const tabs = [...document.querySelectorAll('[data-theme-choice]')];
   const title = document.getElementById('direction-title');
   const copy = document.getElementById('direction-copy');
+  const vertices = [...document.querySelectorAll('.hex-vertex')];
+  const edges = [...document.querySelectorAll('.hexagon-active-edge [data-edge]')];
+  const vertexNames = ['Entity','Representation','Interpretation','Trust','Relationship','Reconstruction'];
   const descriptions = {
     original: {
       title: '01 · Luminous Connectome',
@@ -14,7 +17,7 @@
     },
     dio4oss: {
       title: '03 · DIO 4 OSS palette',
-      copy: 'Paleta DIO for Open-Source Projects: navy, blue, green, amber a violet. Barvy jsou přeneseny do světelných vrstev a jemných stop sítě — nikoli do šesti velkých barevných bodů.'
+      copy: 'Paleta DIO for Open-Source Projects: navy, blue, green, amber a violet. Konektom je dynamický šestiúhelník se šesti světelnými vrcholy; jediný právě aktivní vrchol získává zelenou světelnou a pulzní odezvu. Nepravidelná prostorová síť zůstává jen velmi slabou atmosférickou vrstvou v pozadí.'
     },
     contrast: {
       title: '04 · High-contrast current',
@@ -32,5 +35,38 @@
       tab.setAttribute('aria-pressed', String(active));
     });
   }
+  function selectVertex(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= vertices.length) return;
+    vertices.forEach((vertex, i) => {
+      const active = i === index;
+      vertex.classList.toggle('is-active', active);
+      vertex.setAttribute('aria-pressed', String(active));
+      vertex.setAttribute('aria-label', vertexNames[i] + (active ? ' — active vertex' : ''));
+    });
+    edges.forEach((edge, i) => edge.classList.toggle('is-active', i === index));
+  }
   tabs.forEach(tab => tab.addEventListener('click', () => selectTheme(tab.dataset.themeChoice)));
+  vertices.forEach(vertex => {
+    vertex.setAttribute('aria-pressed', String(vertex.classList.contains('is-active')));
+    vertex.addEventListener('click', () => selectVertex(Number(vertex.dataset.vertex)));
+    vertex.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectVertex(Number(vertex.dataset.vertex));
+      }
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        const next = (Number(vertex.dataset.vertex) + 1) % vertices.length;
+        vertices[next].focus();
+        selectVertex(next);
+      }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = (Number(vertex.dataset.vertex) + vertices.length - 1) % vertices.length;
+        vertices[next].focus();
+        selectVertex(next);
+      }
+    });
+  });
+  selectVertex(0);
 })();
