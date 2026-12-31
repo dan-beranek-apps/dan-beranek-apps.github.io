@@ -3,7 +3,7 @@
   "application_key": "software-dio-intro",
   "source_repository": "dan-beranek-apps/dio-intro",
   "source_ref": "main",
-  "source_commit": "563d75dd22293ab65349d35cec6388e086a69e1f",
+  "source_commit": "9fada9ec249d85cd518a8b1399e1c7bcbea183d9",
   "target_path": "dio-intro",
   "canonical_url": "https://apps.danielberanek.cz/dio-intro/",
   "english_url": "https://apps.danielberanek.cz/dio-intro/en/",
