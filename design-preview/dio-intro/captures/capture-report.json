@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-12-31T22:05:09.166Z",
+  "capturedAt": "2026-12-31T22:06:07.809Z",
   "source": "Public GitHub Pages preview rendered in a clean Playwright Chromium session",
   "desktop": {
     "title": "DIO Intro — vizuální směry 0.3",
-    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754701680",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754760022",
     "viewport": {
       "width": 1600,
       "height": 1100
@@ -52,7 +52,7 @@
   },
   "mobile": {
     "title": "DIO Intro — vizuální směry 0.3",
-    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754706315",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754764545",
     "viewport": {
       "width": 390,
       "height": 844
@@ -120,12 +120,17 @@
   "responses": [
     {
       "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754701680",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754760022",
       "status": 200
     },
     {
       "viewport": "desktop-1600x1100",
       "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-layered",
+      "status": 200
+    },
+    {
+      "viewport": "desktop-1600x1100",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
       "status": 200
     },
     {
@@ -134,23 +139,18 @@
       "status": 200
     },
     {
-      "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
-      "status": 200
-    },
-    {
       "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754706315",
-      "status": 200
-    },
-    {
-      "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754764545",
       "status": 200
     },
     {
       "viewport": "mobile-390x844",
       "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-layered",
+      "status": 200
+    },
+    {
+      "viewport": "mobile-390x844",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
       "status": 200
     },
     {
