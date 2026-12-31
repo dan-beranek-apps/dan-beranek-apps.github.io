@@ -180,3 +180,8 @@ h1 em{color:var(--title-accent);font-style:normal;text-shadow:0 0 30px color-mix
 .hexagon-active-edge{opacity:1}
 .hexagon-active-edge path{opacity:0}
 .hexagon-active-edge path.is-active{opacity:0}
+
+@keyframes webShiver{
+  0%,100%{opacity:.045;transform:translate3d(0,0,0) scale(1)}
+  50%{opacity:.07;transform:translate3d(.35px,-.25px,0) scale(1.0005)}
+}
