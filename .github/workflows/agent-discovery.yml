@@ -16,6 +16,10 @@ on:
       - "sitemap.xml"
       - "llms.txt"
       - "llms-full.txt"
+      - "dio-intro/**"
+      - "metadata/dio-intro-deployment.json"
+      - "scripts/validate_dio_intro_deployment.py"
+      - ".github/workflows/dio-intro-integrity.yml"
   pull_request:
     paths:
       - "discovery/**"
@@ -31,6 +35,10 @@ on:
       - "sitemap.xml"
       - "llms.txt"
       - "llms-full.txt"
+      - "dio-intro/**"
+      - "metadata/dio-intro-deployment.json"
+      - "scripts/validate_dio_intro_deployment.py"
+      - ".github/workflows/dio-intro-integrity.yml"
 
 permissions:
   contents: read

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "application_key": "software-dio-intro",
+  "source_repository": "dan-beranek-apps/dio-intro",
+  "source_ref": "main",
+  "source_commit": "563d75dd22293ab65349d35cec6388e086a69e1f",
+  "target_path": "dio-intro",
+  "canonical_url": "https://apps.danielberanek.cz/dio-intro/",
+  "english_url": "https://apps.danielberanek.cz/dio-intro/en/",
+  "domain": "apps.danielberanek.cz",
+  "host_repository": "dan-beranek-apps/dan-beranek-apps.github.io",
+  "host_branch": "main",
+  "registry_repository": "dan-beranek/dio-odi-entity-registry",
+  "registry_version": "0.2.0",
+  "registry_commit": "42729cbee0427d704ed32d7f1867c4b8c803997d",
+  "publish_mode": "committed-static-output-on-existing-pages-branch",
+  "build_command": "node scripts/build-site.mjs",
+  "validation_commands": [
+    "node scripts/validate-entity-registry.mjs",
+    "node scripts/build-site.mjs",
+    "node scripts/smoke-test.mjs"
+  ],
+  "updated": "2026-12-31"
+}

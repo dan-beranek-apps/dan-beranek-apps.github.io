@@ -16,6 +16,7 @@ EXPECTED_KEYS = (
     "person-daniel-beranek",
     "software-agentic-er-guardrail-planner",
     "service-dio-odi-mcp-api",
+    "software-dio-intro",
 )
 ITEM_LIST_ID = "https://apps.danielberanek.cz/#applications"
 
@@ -92,19 +93,25 @@ def replace_jsonld(html: str, registry: dict[str, dict]) -> str:
     person_id = project_node("person-daniel-beranek")
     planner_id = project_node("software-agentic-er-guardrail-planner")
     api_id = project_node("service-dio-odi-mcp-api")
+    dio_intro_id = project_node("software-dio-intro")
 
     if nodes[planner_id].get("creator", {}).get("@id") != person_id:
         fail("Planner creator relation must point to the canonical Person")
     if nodes[api_id].get("provider", {}).get("@id") != person_id:
         fail("MCP WebAPI provider relation must point to the canonical Person")
 
+    if nodes[dio_intro_id].get("creator", {}).get("@id") != person_id:
+        fail("DIO Intro creator relation must point to the canonical Person")
+    if nodes[dio_intro_id].get("isPartOf", {}).get("@id") != "https://apps.danielberanek.cz/#website":
+        fail("DIO Intro must be part of the canonical Apps WebSite")
+
     item_list = nodes.get(ITEM_LIST_ID)
     if not item_list:
         fail("Apps ItemList is missing")
     list_items = item_list.get("itemListElement", [])
-    if len(list_items) != 2:
-        fail("Apps ItemList must retain exactly two entries")
-    expected_ids = [planner_id, api_id]
+    if len(list_items) != 3:
+        fail("Apps ItemList must contain DIO Intro, Planner and MCP")
+    expected_ids = [dio_intro_id, planner_id, api_id]
     for index, expected_id in enumerate(expected_ids):
         item = list_items[index].get("item", {})
         item["@id"] = expected_id

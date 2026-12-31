@@ -18,6 +18,7 @@ LLMS = ROOT / "llms.txt"
 LLMS_FULL = ROOT / "llms-full.txt"
 SITE_URL = "https://apps.danielberanek.cz/"
 PLANNER_URL = SITE_URL + "agentic-entity-resolution-guardrail-planner/"
+DIO_INTRO_URL = SITE_URL + "dio-intro/"
 MCP_URL = "https://mcp.danielberanek.cz/"
 
 
@@ -45,6 +46,13 @@ def read_source() -> dict:
         parsed = urlparse(entry["url"])
         if parsed.scheme != "https" or not parsed.netloc:
             raise ValueError(f"{label}.url must be an absolute HTTPS URL.")
+        sitemap_urls = entry.get("sitemapUrls", [entry["url"]])
+        if not isinstance(sitemap_urls, list) or not sitemap_urls:
+            raise ValueError(f"{label}.sitemapUrls must be a non-empty list when present.")
+        for sitemap_url in sitemap_urls:
+            parsed_sitemap_url = urlparse(sitemap_url)
+            if parsed_sitemap_url.scheme != "https" or not parsed_sitemap_url.netloc:
+                raise ValueError(f"{label}.sitemapUrls must contain absolute HTTPS URLs.")
     return source
 
 
@@ -85,7 +93,7 @@ def short_context(source: dict) -> str:
         "",
         f"Homepage H1: {source['host']['homepageHeadline']}",
         "",
-        "> Public applications and interfaces by Daniel Beránek, covering agentic entity-resolution planning and the DIO/ODI reference service.",
+        "> Public applications and interfaces by Daniel Beránek, including DIO Intro, agentic entity-resolution planning and the DIO/ODI reference service.",
         "",
         "## Applications and interfaces",
         "",
@@ -99,6 +107,10 @@ def short_context(source: dict) -> str:
         if "agentic-entity-resolution-guardrail-planner" in item["identifier"]:
             lines.append(f"  - Human-facing overview: {PLANNER_URL}")
             lines.append(f"  - Extended product context: {PLANNER_URL}llms-full.txt")
+        elif "dio-intro" in item["identifier"]:
+            lines.append(f"  - Human-facing overview: {DIO_INTRO_URL}")
+            lines.append(f"  - English version: {DIO_INTRO_URL}en/")
+            lines.append(f"  - LLM context: {DIO_INTRO_URL}llms.txt")
         elif item["type"] == "application/mcp-server-card+json":
             lines.append(f"  - Human-facing service overview: {MCP_URL}")
             lines.append(f"  - MCP endpoint: {MCP_URL}mcp")
@@ -167,6 +179,16 @@ def full_context(source: dict) -> str:
                 "The Planner is a design-time Agent Skill. It prepares reviewable recommendations and structured engineering plans for identity-changing operations. It does not execute customer mutations, authorize production writes, or guarantee runtime safety.",
                 "",
             ])
+        elif "dio-intro" in item["identifier"]:
+            lines.extend([
+                f"- Human-facing application: {DIO_INTRO_URL}",
+                f"- English version: {DIO_INTRO_URL}en/",
+                f"- Browser-local LLM context: {DIO_INTRO_URL}llms.txt",
+                "- Source repository: https://github.com/dan-beranek-apps/dio-intro",
+                "",
+                "DIO Intro is the direct public entry point to DIO. The Entity Explorer structures user-supplied information locally in the browser and supports JSON/Markdown exports. It does not retrieve live footprints, query AI models, verify source claims or calculate an automated DIO score.",
+                "",
+            ])
         elif item["type"] == "application/mcp-server-card+json":
             lines.extend([
                 f"- Human-facing service overview: {MCP_URL}",
@@ -219,14 +241,31 @@ def full_context(source: dict) -> str:
 
 def render_outputs(source: dict) -> dict[Path, str]:
     lastmod = lastmod_for_homepage()
+    urls = [SITE_URL]
+    for item in source["entries"]:
+        if item["type"] == "text/html":
+            urls.extend(item.get("sitemapUrls", [item["url"]]))
+    urls = list(dict.fromkeys(urls))
+    url_blocks = []
+    for url in urls:
+        if url == SITE_URL:
+            url_blocks.append(
+                "  <url>\\n"
+                f"    <loc>{escape(url)}</loc>\\n"
+                f"    <lastmod>{lastmod}</lastmod>\\n"
+                "  </url>\\n"
+            )
+        else:
+            url_blocks.append(
+                "  <url>\\n"
+                f"    <loc>{escape(url)}</loc>\\n"
+                "  </url>\\n"
+            )
     sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        "  <url>\n"
-        f"    <loc>{escape(SITE_URL)}</loc>\n"
-        f"    <lastmod>{lastmod}</lastmod>\n"
-        "  </url>\n"
-        "</urlset>\n"
+        '<?xml version="1.0" encoding="UTF-8"?>\\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'
+        + "".join(url_blocks)
+        + "</urlset>\\n"
     )
     return {
         SITEMAP: sitemap,

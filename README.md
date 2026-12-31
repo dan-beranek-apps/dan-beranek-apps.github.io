@@ -23,3 +23,12 @@ python scripts/generate_agent_discovery.py --check
 ```
 
 The same deterministic generator is run in GitHub Actions to reject stale or invalid projections. The root `.nojekyll` marker ensures GitHub Pages publishes the hidden `.well-known` directory as static content.
+
+
+## Direct DIO Intro application
+
+- Czech-first entry point: https://apps.danielberanek.cz/dio-intro/
+- English version: https://apps.danielberanek.cz/dio-intro/en/
+- Source repository: https://github.com/dan-beranek-apps/dio-intro
+
+DIO Intro is published directly under the existing Apps-domain CNAME. This repository is the single GitHub Pages host for `apps.danielberanek.cz`; the application does not use an intermediate landing page or a separate Pages origin. `metadata/dio-intro-deployment.json` pins the source commit, and CI verifies that the committed static route is byte-for-byte reproducible from that source.

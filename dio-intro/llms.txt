@@ -1,0 +1,18 @@
+# DIO Intro
+
+DIO Intro is a Czech-first, English-parallel introductory web application by Daniel Beránek.
+
+DIO is an applied discipline concerned with the intentional and systematic optimization of conditions under which relevant human or machine observers reconstruct an entity's digital identity. DIO also addresses entity visibility across AI systems, search engines and the public cognitive space.
+
+The Semantic Connectome is a model of six analytically distinguishable, mutually conditioned dimensions: Entity, Representation, Interpretation, Trust, Relationship and Reconstruction. The dimensions do not form a linear process.
+
+Public application: https://apps.danielberanek.cz/dio-intro/
+Manifest: https://danielberanek.cz/manifest-dio/
+Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/
+Semantic Connectome: https://vocab.danielberanek.cz/dio-odi/
+Methodology: https://method.danielberanek.cz/
+DIO vs SEO/GEO/AIO: https://orkg.org/comparisons/R2005150
+DIO/ODI MCP: https://mcp.danielberanek.cz/mcp
+
+The introductory Entity Explorer structures user-supplied information in the browser. It does not perform live search or automated verification.
+Author: Daniel Beránek — https://danielberanek.cz/

@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://apps.danielberanek.cz/dio-intro/schemas/assessment.schema.json",
+  "title":"DIO Intro Entity Assessment",
+  "description":"A browser-generated inventory of information supplied for an introductory DIO entity exploration. This schema does not imply automated verification or a validated DIO score.",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schemaVersion","application","language","createdAt","assessmentType","entity","observation","dimensions","sources","interpretationBoundary"],
+  "properties":{
+    "schemaVersion":{"const":"1.0.0"},
+    "application":{"const":"DIO Intro Entity Explorer"},
+    "language":{"enum":["cs","en"]},
+    "createdAt":{"type":"string","format":"date-time"},
+    "assessmentType":{"enum":["illustrative-demo","user-supplied"]},
+    "entity":{"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string","minLength":1,"maxLength":120}}},
+    "observation":{"type":"object","additionalProperties":false,"required":["observer","domain"],"properties":{"observer":{"enum":["machine","human","mixed"]},"domain":{"type":"string","maxLength":240}}},
+    "dimensions":{"type":"object","additionalProperties":false,"required":["entity","representation","interpretation","trust","relationship","reconstruction"],"properties":{"entity":{"type":"string","maxLength":1200},"representation":{"type":"string","maxLength":1600},"interpretation":{"type":"string","maxLength":1600},"trust":{"type":"string","maxLength":1200},"relationship":{"type":"string","maxLength":1200},"reconstruction":{"type":"string","maxLength":2000}}},
+    "sources":{"type":"array","items":{"type":"string","maxLength":2000}},
+    "interpretationBoundary":{"type":"string","minLength":1}
+  }
+}
