@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#071326">
-  <title>DIO Intro — vizuální směry 0.2</title>
-  <meta name="description" content="Neveřejný návrhový sandbox čtyř vizuálních směrů DIO Intro. Není součástí produkční aplikace.">
-  <link rel="stylesheet" href="styles.css">
+  <title>DIO Intro — vizuální směry 0.3</title>
+  <meta name="description" content="Návrhový sandbox dvou vizuálních směrů DIO Intro. Není součástí produkční aplikace.">
+  <link rel="stylesheet" href="styles.v03.css?v=03-layered">
 </head>
 <body>
   <main class="preview-shell" id="preview" data-theme="dio4oss">
@@ -15,12 +15,10 @@
       <div class="toolbar-intro">
         <span class="preview-kicker">DESIGN SANDBOX · AK-01.1</span>
         <strong>Vizuální směry DIO Intro</strong>
-        <span class="toolbar-subtitle">Stejný obsah a konektom · čtyři vizuální interpretace</span>
+        <span class="toolbar-subtitle">Stejný obsah a konektom · dva zachované vizuální směry</span>
       </div>
       <nav class="variant-switcher" aria-label="Vyberte vizuální směr">
-        <button class="variant-tab" type="button" data-theme-choice="original" aria-pressed="false"><i></i><span>01 · Původní</span></button>
-        <button class="variant-tab" type="button" data-theme-choice="qwen" aria-pressed="false"><i></i><span>02 · Qwen</span></button>
-        <button class="variant-tab is-active" type="button" data-theme-choice="dio4oss" aria-pressed="true"><i></i><span>03 · DIO 4 OSS</span></button>
+<button class="variant-tab is-active" type="button" data-theme-choice="dio4oss" aria-pressed="true"><i></i><span>03 · DIO 4 OSS</span></button>
         <button class="variant-tab" type="button" data-theme-choice="contrast" aria-pressed="false"><i></i><span>04 · Kontrast</span></button>
       </nav>
     </header>
@@ -61,7 +59,7 @@
           <div class="hero-footnote"><span class="footnote-mark"></span><span>Jedna entita · více reprezentací · různé rekonstrukce</span></div>
         </div>
 
-        <div class="visual-field" id="connectome" aria-label="Šestibodový Semantic Connectome na atmosférickém síťovém pozadí">
+        <div class="visual-field" id="connectome" aria-label="Šestibodový Semantic Connectome nad vícevrstvým atmosférickým síťovým pozadím">
           <div class="field-caption"><span>SEMANTIC CONNECTOME</span><span class="caption-rule"></span><span>01 / 06</span></div>
           <svg class="connectome-art" viewBox="0 0 720 620" role="img" aria-label="Šest světelných vrcholů Semantic Connectome propojených do šestiúhelníku">
             <defs>
@@ -69,13 +67,13 @@
               <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
             <g class="hexagon-network">
-              <path class="hexagon-halo" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="var(--hexagon-line)" stroke-width="6" filter="url(#softGlow)"/>
-              <path class="hexagon-outline" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="var(--hexagon-line)" stroke-width="1.65" stroke-linejoin="round"/>
-              <g class="hexagon-crosslinks" fill="none" stroke="var(--hexagon-line)" stroke-width=".9" opacity=".27">
+              <path class="hexagon-halo" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="#d8efff" opacity=".10" stroke-width="6" filter="url(#softGlow)"/>
+              <path class="hexagon-outline" d="M360 126 L510 220 L510 390 L360 480 L210 390 L210 220 Z" fill="none" stroke="#d8efff" opacity=".62" stroke-width="1.65" stroke-linejoin="round"/>
+              <g class="hexagon-crosslinks" fill="none" stroke="#d8efff" stroke-width=".9" opacity=".14">
                 <path d="M360 126 510 390 210 390 360 126"/>
                 <path d="M510 220 360 480 210 220 510 220"/>
               </g>
-              <g class="hexagon-active-edge" fill="none" stroke="var(--hexagon-active)" stroke-width="2.4" stroke-linecap="round">
+              <g class="hexagon-active-edge" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round">
                 <path data-edge="0" d="M360 126 510 220"/>
                 <path data-edge="1" d="M510 220 510 390"/>
                 <path data-edge="2" d="M510 390 360 480"/>
@@ -84,12 +82,12 @@
                 <path data-edge="5" d="M210 220 360 126"/>
               </g>
               <g class="hexagon-vertices">
-                <g class="hex-vertex is-active" data-vertex="0" role="button" tabindex="0" aria-label="Entity — active vertex"><circle class="vertex-aura" cx="360" cy="126" r="34"/><circle class="vertex-pulse" cx="360" cy="126" r="15"/><circle class="vertex-halo" cx="360" cy="126" r="7.5"/><circle class="vertex-core" cx="360" cy="126" r="3.1"/></g>
-                <g class="hex-vertex" data-vertex="1" role="button" tabindex="0" aria-label="Representation"><circle class="vertex-aura" cx="510" cy="220" r="34"/><circle class="vertex-pulse" cx="510" cy="220" r="15"/><circle class="vertex-halo" cx="510" cy="220" r="7.5"/><circle class="vertex-core" cx="510" cy="220" r="3.1"/></g>
-                <g class="hex-vertex" data-vertex="2" role="button" tabindex="0" aria-label="Interpretation"><circle class="vertex-aura" cx="510" cy="390" r="34"/><circle class="vertex-pulse" cx="510" cy="390" r="15"/><circle class="vertex-halo" cx="510" cy="390" r="7.5"/><circle class="vertex-core" cx="510" cy="390" r="3.1"/></g>
-                <g class="hex-vertex" data-vertex="3" role="button" tabindex="0" aria-label="Trust"><circle class="vertex-aura" cx="360" cy="480" r="34"/><circle class="vertex-pulse" cx="360" cy="480" r="15"/><circle class="vertex-halo" cx="360" cy="480" r="7.5"/><circle class="vertex-core" cx="360" cy="480" r="3.1"/></g>
-                <g class="hex-vertex" data-vertex="4" role="button" tabindex="0" aria-label="Relationship"><circle class="vertex-aura" cx="210" cy="390" r="34"/><circle class="vertex-pulse" cx="210" cy="390" r="15"/><circle class="vertex-halo" cx="210" cy="390" r="7.5"/><circle class="vertex-core" cx="210" cy="390" r="3.1"/></g>
-                <g class="hex-vertex" data-vertex="5" role="button" tabindex="0" aria-label="Reconstruction"><circle class="vertex-aura" cx="210" cy="220" r="34"/><circle class="vertex-pulse" cx="210" cy="220" r="15"/><circle class="vertex-halo" cx="210" cy="220" r="7.5"/><circle class="vertex-core" cx="210" cy="220" r="3.1"/></g>
+                <g class="hex-vertex is-active" data-vertex="0" role="button" tabindex="0" aria-label="Entity — active vertex"><circle class="vertex-aura" cx="360" cy="126" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="360" cy="126" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="360" cy="126" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="360" cy="126" r="3.1" fill="#ffffff"/></g>
+                <g class="hex-vertex" data-vertex="1" role="button" tabindex="0" aria-label="Representation"><circle class="vertex-aura" cx="510" cy="220" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="510" cy="220" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="510" cy="220" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="510" cy="220" r="3.1" fill="#ffffff"/></g>
+                <g class="hex-vertex" data-vertex="2" role="button" tabindex="0" aria-label="Interpretation"><circle class="vertex-aura" cx="510" cy="390" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="510" cy="390" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="510" cy="390" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="510" cy="390" r="3.1" fill="#ffffff"/></g>
+                <g class="hex-vertex" data-vertex="3" role="button" tabindex="0" aria-label="Trust"><circle class="vertex-aura" cx="360" cy="480" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="360" cy="480" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="360" cy="480" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="360" cy="480" r="3.1" fill="#ffffff"/></g>
+                <g class="hex-vertex" data-vertex="4" role="button" tabindex="0" aria-label="Relationship"><circle class="vertex-aura" cx="210" cy="390" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="210" cy="390" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="210" cy="390" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="210" cy="390" r="3.1" fill="#ffffff"/></g>
+                <g class="hex-vertex" data-vertex="5" role="button" tabindex="0" aria-label="Reconstruction"><circle class="vertex-aura" cx="210" cy="220" r="34" fill="url(#vertexAura)"/><circle class="vertex-pulse" cx="210" cy="220" r="15" fill="none" stroke="#22c55e" stroke-width="1.5"/><circle class="vertex-halo" cx="210" cy="220" r="7.5" fill="#eaf5ff" stroke="#ffffff" stroke-width=".8"/><circle class="vertex-core" cx="210" cy="220" r="3.1" fill="#ffffff"/></g>
               </g>
             </g>
           </svg>
@@ -104,11 +102,11 @@
     </section>
 
     <section class="direction-note" aria-live="polite">
-      <div><span class="note-label">AKTUÁLNÍ SMĚR</span><h2 id="direction-title">03 · DIO 4 OSS palette</h2><p id="direction-copy">Paleta DIO for Open-Source Projects. Síť není samostatný objekt ani ohraničená sféra: je rozptýlena přes celé pozadí jako jemná, nepravidelná textura světelných vláken. Jedinou záměrně čitelnou geometrií zůstává šestibodový Semantic Connectome s aktivním světelným vrcholem.</p></div>
+      <div><span class="note-label">AKTUÁLNÍ SMĚR</span><h2 id="direction-title">03 · DIO 4 OSS palette</h2><p id="direction-copy">Směr 03 — hluboká navy, modrá a kontrolovaná zelená. Pozadí kombinuje několik hloubkových vrstev: rozostřený světelný prostor, organická vlákna, nepravidelné lokální vazby a jemné světelné body. Žádná uzavřená sféra ani pravidelná mřížka.</p></div>
       <div class="palette" aria-label="Barevná paleta"><span></span><span></span><span></span><span></span><span></span></div>
     </section>
     <p class="sandbox-disclaimer">Toto je pouze vizuální návrh above the fold. Texty, navigace a ovládací prvky jsou maketa; nejde o produkční aplikaci ani schválený design system.</p>
   </main>
-  <script src="preview.js" defer></script>
+  <script src="preview.v03.js?v=03-layered" defer></script>
 </body>
 </html>
