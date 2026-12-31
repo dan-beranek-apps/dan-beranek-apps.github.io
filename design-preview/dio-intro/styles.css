@@ -159,3 +159,24 @@ h1 em{color:var(--title-accent);font-style:normal;text-shadow:0 0 30px color-mix
 @media (prefers-reduced-motion:reduce){
   .space-web,.hex-vertex.is-active .vertex-pulse{animation:none}
 }
+
+
+/* Final emphasis: no regular grid; only an almost subliminal, organic background tremor. */
+.site-stage:after{
+  opacity:0 !important;
+  background-image:none !important;
+}
+.space-web{
+  opacity:.065;
+  filter:blur(.62px);
+  animation:webShiver 13s ease-in-out infinite;
+}
+.space-web .web-depth-back{opacity:.22}
+.space-web .web-surface{opacity:.36;stroke-width:.62}
+.space-web .web-facets{opacity:.08}
+.space-web .web-threads{opacity:.16}
+.space-web .web-points{opacity:.15}
+.sphere-volume{opacity:.48}
+.hexagon-active-edge{opacity:1}
+.hexagon-active-edge path{opacity:0}
+.hexagon-active-edge path.is-active{opacity:0}
