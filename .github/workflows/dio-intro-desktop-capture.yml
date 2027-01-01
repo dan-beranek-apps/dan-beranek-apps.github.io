@@ -72,18 +72,23 @@ jobs:
                     );
                     if (cssResponse.ok()) {
                       const cssText = await cssResponse.text();
-                      const cssReady = cssText.includes('ambient-network-mobile.v03.svg?v=04-polygon');
+                      const cssReady = cssText.includes('ambient-network.v03.svg?v=04-polygon')
+                        && cssText.includes('ambient-network-mobile.v03.svg?v=04-polygon');
                       if (cssReady) {
-                        const svgResponse = await requestContext.request.get(
+                        const desktopSvgResponse = await requestContext.request.get(
+                          process.env.PREVIEW_URL + 'ambient-network.v03.svg?v=04-polygon&probe=' + probe
+                        );
+                        const mobileSvgResponse = await requestContext.request.get(
                           process.env.PREVIEW_URL + 'ambient-network-mobile.v03.svg?v=04-polygon&probe=' + probe
                         );
-                        if (svgResponse.ok()) {
+                        if (desktopSvgResponse.ok() && mobileSvgResponse.ok()) {
                           await requestContext.close();
                           return;
                         }
-                        last = 'portrait SVG HTTP ' + svgResponse.status();
+                        last = 'desktop SVG HTTP ' + desktopSvgResponse.status()
+                          + '; portrait SVG HTTP ' + mobileSvgResponse.status();
                       } else {
-                        last = 'latest stylesheet not yet visible';
+                        last = 'latest desktop and portrait assets not yet visible in stylesheet';
                       }
                     } else {
                       last = 'stylesheet HTTP ' + cssResponse.status();
@@ -156,7 +161,7 @@ jobs:
                 },
                 loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css?v=04-polygon')),
                 loadedVersionedScript: [...document.scripts].some(s => s.src?.includes('preview.v03.js')),
-                versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network.v03.svg?v=03-portrait'),
+                versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network.v03.svg?v=04-polygon'),
                 legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring').length,
                 legacyMeshCount: document.querySelectorAll('.space-web').length,
                 connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
