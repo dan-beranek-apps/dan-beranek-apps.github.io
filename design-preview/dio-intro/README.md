@@ -30,3 +30,12 @@ The ambient network is integrated into the full-stage background as a diffuse, i
 ### Mobile-specific composition — portrait
 
 The mobile stage uses a native portrait SVG (`ambient-network-mobile.v03.svg`) instead of stretching the landscape background. The same six-layer grammar is retained, but its paths, clusters and light fields are composed directly for a tall viewport. The desktop artwork remains unchanged.
+
+
+## Preview 0.4 — irregular polygonal web
+
+- Replaced curved decorative filaments with three overlapping irregular triangulated point networks.
+- Every network connection is a straight segment. Unequal node spacing creates non-uniform triangles and open polygonal fragments.
+- Density varies across the backdrop: the mesh is distributed across the full field, with denser local clusters behind the Semantic Connectome and lighter traces toward the copy column.
+- Desktop and portrait assets are separately composed. No enclosing circle, sphere outline, regular grid, concentric rings, or wave-like Bézier strands are used.
+- Asset query strings are versioned to avoid reusing cached 0.3 artwork.
