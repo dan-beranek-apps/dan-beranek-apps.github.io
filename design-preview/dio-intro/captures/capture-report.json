@@ -1,25 +1,25 @@
 {
-  "capturedAt": "2026-12-31T22:09:27.092Z",
+  "capturedAt": "2027-01-01T23:07:40.701Z",
   "source": "Public GitHub Pages preview rendered in a clean Playwright Chromium session",
   "desktop": {
     "title": "DIO Intro — vizuální směry 0.3",
-    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754958581",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798844853082",
     "viewport": {
       "width": 1600,
       "height": 1100
     },
     "activeTheme": "dio4oss",
     "stylesheets": [
-      "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-portrait"
+      "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=04-polygon"
     ],
     "stageBackground": "linear-gradient(115deg, rgba(5, 12, 24, 0.34), rgba(8, 20, 35, 0.14) 54%, rgba(4, 21, 24, 0.17))",
     "backgroundNetwork": {
-      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-portrait\")",
+      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=04-polygon\")",
       "opacity": "0.9"
     },
     "loadedVersionedStylesheet": true,
     "loadedVersionedScript": true,
-    "versionedNetworkAsset": true,
+    "versionedNetworkAsset": false,
     "legacySphereCount": 0,
     "legacyMeshCount": 0,
     "connectomeVertexCount": 6,
@@ -52,7 +52,7 @@
   },
   "mobile": {
     "title": "DIO Intro — vizuální směry 0.3",
-    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754963896",
+    "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798844857869",
     "viewport": {
       "width": 390,
       "height": 844
@@ -62,7 +62,7 @@
     "hasHorizontalOverflow": false,
     "stageWidth": 370,
     "backgroundNetwork": {
-      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network-mobile.v03.svg?v=03-portrait\")",
+      "image": "url(\"https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network-mobile.v03.svg?v=04-polygon\")",
       "opacity": "0.9"
     },
     "loadedVersionedStylesheet": true,
@@ -120,42 +120,42 @@
   "responses": [
     {
       "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754958581",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798844853082",
       "status": 200
     },
     {
       "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-portrait",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=04-polygon",
       "status": 200
     },
     {
       "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=04-polygon",
       "status": 200
     },
     {
       "viewport": "desktop-1600x1100",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=03-portrait",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network.v03.svg?v=04-polygon",
       "status": 200
     },
     {
       "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798754963896",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/?capture=v03-1798844857869",
       "status": 200
     },
     {
       "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=03-portrait",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/styles.v03.css?v=04-polygon",
       "status": 200
     },
     {
       "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=03-layered",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network-mobile.v03.svg?v=04-polygon",
       "status": 200
     },
     {
       "viewport": "mobile-390x844",
-      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/ambient-network-mobile.v03.svg?v=03-portrait",
+      "url": "https://apps.danielberanek.cz/design-preview/dio-intro/preview.v03.js?v=04-polygon",
       "status": 200
     }
   ]
