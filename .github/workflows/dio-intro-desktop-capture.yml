@@ -65,17 +65,17 @@ jobs:
                 );
                 if (htmlResponse.ok()) {
                   const htmlText = await htmlResponse.text();
-                  const indexReady = htmlText.includes('styles.v03.css?v=03-portrait');
+                  const indexReady = htmlText.includes('styles.v03.css?v=04-polygon');
                   if (indexReady) {
                     const cssResponse = await requestContext.request.get(
-                      process.env.PREVIEW_URL + 'styles.v03.css?v=03-portrait&probe=' + probe
+                      process.env.PREVIEW_URL + 'styles.v03.css?v=04-polygon&probe=' + probe
                     );
                     if (cssResponse.ok()) {
                       const cssText = await cssResponse.text();
-                      const cssReady = cssText.includes('ambient-network-mobile.v03.svg?v=03-portrait');
+                      const cssReady = cssText.includes('ambient-network-mobile.v03.svg?v=04-polygon');
                       if (cssReady) {
                         const svgResponse = await requestContext.request.get(
-                          process.env.PREVIEW_URL + 'ambient-network-mobile.v03.svg?v=03-portrait&probe=' + probe
+                          process.env.PREVIEW_URL + 'ambient-network-mobile.v03.svg?v=04-polygon&probe=' + probe
                         );
                         if (svgResponse.ok()) {
                           await requestContext.close();
@@ -154,7 +154,7 @@ jobs:
                   image: getComputedStyle(stage, '::after').backgroundImage,
                   opacity: getComputedStyle(stage, '::after').opacity
                 },
-                loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css?v=03-portrait')),
+                loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css?v=04-polygon')),
                 loadedVersionedScript: [...document.scripts].some(s => s.src?.includes('preview.v03.js')),
                 versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network.v03.svg?v=03-portrait'),
                 legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring').length,
@@ -186,7 +186,7 @@ jobs:
                 },
                 loadedVersionedStylesheet: [...document.styleSheets].some(s => s.href?.includes('styles.v03.css')),
                 loadedVersionedScript: [...document.scripts].some(s => s.src?.includes('preview.v03.js')),
-                versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network-mobile.v03.svg?v=03-portrait'),
+                versionedNetworkAsset: getComputedStyle(stage, '::after').backgroundImage.includes('ambient-network-mobile.v03.svg?v=04-polygon'),
                 legacySphereCount: document.querySelectorAll('.sphere-volume,.orb-ring').length,
                 legacyMeshCount: document.querySelectorAll('.space-web').length,
                 connectomeVertexCount: document.querySelectorAll('.hex-vertex').length,
